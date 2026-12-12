@@ -47,7 +47,7 @@ def slam_loop():
 
 def occupancy():
     fig, ax = fig_ax(14, 5.4)
-    note(ax, 0.3, 5.1, "점유 격자 지도 (Occupancy Grid): 바닥을 5 cm 칸으로 나눠 칸마다 상태를 적는다", bold=True, fs=12)
+    note(ax, 0.3, 5.1, "Occupancy Grid: 바닥을 5 cm 칸으로 나눠 칸마다 상태를 적는다", bold=True, fs=12)
     ax.set_aspect("equal")
     n, s, x0, y0 = 12, 0.33, 0.6, 0.45
     grid = np.full((n, n), -1)
@@ -66,10 +66,10 @@ def occupancy():
     for a in (-0.5, -0.2, 0.1, 0.4):
         ax.plot([cx, x0 + 9.5 * s], [cy, cy + np.tan(a) * (x0 + 9.5 * s - cx)], color=RED, lw=0.8, alpha=0.7)
     label(ax, cx, cy - 0.45, "라이다", color=RED, fs=8.6)
-    label(ax, x0 + n * s / 2, y0 + n * s + 0.2, "레이가 지나간 칸 = 비어 있음 · 레이가 멈춘 칸 = 막힘", fs=8.6)
-    tiles_at(ax, [("비어 있음 (free)", ["값 0 · 흰색", "레이가 통과한 칸"], C["grey"]),
-                  ("막힘 (occupied)", ["값 100 · 검은색", "레이가 부딪힌 칸"], "#D6D6D6"),
-                  ("모름 (unknown)", ["값 -1 · 회색", "아직 레이가 닿지 않은 칸"], "#DCE3E5")],
+    label(ax, x0 + n * s / 2, y0 + n * s + 0.2, "ray 가 지나간 칸 = free · ray 가 멈춘 칸 = occupied", fs=8.6)
+    tiles_at(ax, [("free", ["값 0 · 흰색", "ray 가 통과한 칸"], C["grey"]),
+                  ("occupied", ["값 100 · 검은색", "ray 가 부딪힌 칸"], "#D6D6D6"),
+                  ("unknown", ["값 -1 · 회색", "아직 ray 가 닿지 않은 칸"], "#DCE3E5")],
              cols=1, x0=6.2, x1=10.0, y_top=4.6, gap=0.2, h=1.25, tfs=10.5, fs=8.8)
     tiles_at(ax, [("nav_msgs/OccupancyGrid", ["info.resolution 0.05 m", "info.width × height (칸 수)", "info.origin = 왼쪽 아래 칸의 좌표", "data[] = 칸 값 (행 순서)"], C["purple"])],
              cols=1, x0=10.3, x1=13.7, y_top=4.6, gap=0.2, h=2.2, tfs=10.2, fs=8.8)
@@ -219,8 +219,8 @@ def yaml_fields():
     tiles_at(ax, [("image · mode", ["pgm 파일 이름 · trinary (0 / 100 / -1 세 값)"], C["grey"]),
                   ("resolution", ["칸 한 변의 길이 [m] · 0.05 = 5 cm"], C["blue"]),
                   ("origin: [x, y, yaw]", ["pgm 왼쪽 아래 칸의 map 좌표"], C["purple"]),
-                  ("occupied_thresh · free_thresh", ["밝기 → 점유 확률 경계 (0.65 · 0.25)"], C["yellow"]),
-                  ("negate", ["0 = 흰색이 빈칸 (보통 그대로)"], C["grey"])],
+                  ("occupied_thresh · free_thresh", ["밝기 → occupancy 확률 경계 (0.65 · 0.25)"], C["yellow"]),
+                  ("negate", ["0 = 흰색이 free 칸 (보통 그대로)"], C["grey"])],
              cols=1, x0=6.4, x1=13.7, y_top=5.0, gap=0.1, h=0.88, tfs=9.8, fs=8.4)
     save(fig, "lesson04_yaml_fields.png")
 
@@ -298,7 +298,7 @@ def map_growth():
         ax.plot([x, x + 0.6 * np.cos(a)], [y, y + 0.6 * np.sin(a)], color="white", lw=1.8, zorder=6)
         known = (s["data"] >= 0).mean() * 100
         ax.set_title(f"{'출발' if i == 0 else f'웨이포인트 {i}'}  ·  시뮬레이션 {float(s['stamp']) - t0:.0f} s  ·  아는 칸 {known:.0f} %", fontsize=10.5)
-    fig.suptitle("지도가 자라는 모습 (한 바퀴 58 m, 실제 /map 기록): 회색 = 모름 · 흰색 = 비어 있음 · 검정 = 막힘 · 파랑 = 지나온 길",
+    fig.suptitle("지도가 자라는 모습 (한 바퀴 58 m, 실제 /map 기록): 회색 = unknown · 흰색 = free · 검정 = occupied · 파랑 = 지나온 길",
                  fontsize=11.5, fontweight="bold", x=0.01, ha="left")
     fig.tight_layout()
     save(fig, "lesson04_map_growth.png")
@@ -313,7 +313,7 @@ def map_compare():
     for ax in axs:
         ax.annotate("작업대: 다리 4개만", (2.6, 3.6), xytext=(0.2, 1.4), fontsize=9.5, color=RED, arrowprops=dict(arrowstyle="-|>", color=RED))
         ax.annotate("선반: 기둥 + 아래 칸 상자", (-2.6, -2.7), xytext=(-6.8, -0.6), fontsize=9.5, color=BLUE, arrowprops=dict(arrowstyle="-|>", color=BLUE))
-    axs[1].texts[-2].set_text("작업대: 상판까지 막힘"); axs[1].texts[-1].set_text("선반: 통째로 막힘")
+    axs[1].texts[-2].set_text("작업대: 상판까지 occupied"); axs[1].texts[-1].set_text("선반: 통째로 occupied")
     fig.suptitle("같은 창고, 다른 지도: SLAM 은 라이다 높이(0.24 m)에서 보이는 것만 그린다", fontsize=12, fontweight="bold", x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     save(fig, "lesson04_map_compare.png")
@@ -347,7 +347,7 @@ def lidar_height():
     label(ax, 12.9, zl + 0.25, "라이다 평면 0.24 m", color=RED, fs=8.8)
     for xx in (rx, rx + 0.7, tx + 0.15):
         ax.add_patch(Circle((xx, zl), 0.08, fc=RED, zorder=6))
-    note(ax, 0.3, 0.3, "지도에 없는 것은 Nav2 도 모른다 → 그래서 ⑥ 에서 쓰는 패키지 지도는 작업대를 통째로 막힘으로 그려 두었다.", fs=9.4)
+    note(ax, 0.3, 0.3, "지도에 없는 것은 Nav2 도 모른다 → 그래서 ⑥ 에서 쓰는 패키지 지도는 작업대를 통째로 occupied 로 그려 두었다.", fs=9.4)
     save(fig, "lesson04_lidar_height.png")
 
 
@@ -408,7 +408,7 @@ def map_growth():
         ax.add_patch(Circle((x, y), 0.2, fc=RED, ec="white", lw=1.2, zorder=5))
         ax.plot([x, x + 0.4 * np.cos(a)], [y, y + 0.4 * np.sin(a)], color="white", lw=1.8, zorder=6)
         ax.set_title(f"{'출발' if i == 0 else f'웨이포인트 {i}'}  ·  시뮬레이션 {float(s['stamp']) - t0:.0f} s  ·  아는 칸 {int((s['data'] >= 0).sum()) * 0.0025:.0f} m²", fontsize=10.5)
-    fig.suptitle("지도가 자라는 모습 (부스 한 바퀴 약 18 m, 실제 /map 기록): 회색 = 모름 · 흰색 = 비어 있음 · 검정 = 막힘 · 파랑 = 지나온 길",
+    fig.suptitle("지도가 자라는 모습 (부스 한 바퀴 약 18 m, 실제 /map 기록): 회색 = unknown · 흰색 = free · 검정 = occupied · 파랑 = 지나온 길",
                  fontsize=11.5, fontweight="bold", x=0.01, ha="left")
     fig.tight_layout()
     save(fig, "lesson04_map_growth.png")
@@ -425,7 +425,7 @@ def map_compare():
         booth_view(ax)
         ax.annotate("교실 테이블: 다리만", (2.4, -3.8), xytext=(0.2, -2.9), fontsize=9.5, color=RED, arrowprops=dict(arrowstyle="-|>", color=RED))
         ax.annotate("상담 테이블: 기둥만", (6.28, -1.9), xytext=(4.6, -0.5), fontsize=9.5, color=BLUE, arrowprops=dict(arrowstyle="-|>", color=BLUE))
-    axs[1].texts[-2].set_text("교실 테이블: 윗면까지 막힘"); axs[1].texts[-1].set_text("상담 테이블: 윗면까지 막힘")
+    axs[1].texts[-2].set_text("교실 테이블: 윗면 occupied"); axs[1].texts[-1].set_text("상담 테이블: 윗면 occupied")
     fig.suptitle("같은 부스, 다른 지도: SLAM 은 라이다 높이(0.24 m)에서 보이는 것만 그린다", fontsize=12, fontweight="bold", x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     save(fig, "lesson04_map_compare.png")
@@ -453,7 +453,7 @@ def lidar_height():
     label(ax, 12.9, zl + 0.25, "라이다 평면 0.24 m", color=RED, fs=8.8)
     for xx in (sx, tx + tw / 2 - 0.17):
         ax.add_patch(Circle((xx, zl), 0.08, fc=RED, zorder=6))
-    note(ax, 0.3, 0.3, "지도에 없는 것은 Nav2 도 모른다 → 그래서 ⑥ 에서 쓰는 패키지 지도는 테이블을 윗면 크기로 막힘으로 그려 두었다.", fs=9.4)
+    note(ax, 0.3, 0.3, "지도에 없는 것은 Nav2 도 모른다 → 그래서 ⑥ 에서 쓰는 패키지 지도는 테이블을 윗면 크기로 occupied 로 그려 두었다.", fs=9.4)
     save(fig, "lesson04_lidar_height.png")
 
 

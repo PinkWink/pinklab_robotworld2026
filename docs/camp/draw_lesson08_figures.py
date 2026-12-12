@@ -72,7 +72,7 @@ def groups():
                ("both_arms", ["left_arm + right_arm", "관절 14 개를 한 번에", "두 팔이 같이 움직임"], C["green"]),
                ("left · right_gripper", ["finger_joint1 1 개", "finger_joint2 는 따라 움직임", "(passive · mimic)"], C["purple"])],
           cols=4, y_top=4.1, gap=0.25, h=2.2, tfs=11, fs=8.7)
-    note(ax, 0.3, 1.2, "end_effector: left_ee · right_ee (부모 링크 openarm_*_hand).  손끝 기준점(TCP) = openarm_*_hand_tcp", fs=9.5)
+    note(ax, 0.3, 1.2, "end_effector: left_ee · right_ee (부모 링크 openarm_*_hand).  end effector 기준점(TCP) = openarm_*_hand_tcp", fs=9.5)
     note(ax, 0.3, 0.6, "virtual_joint odom_joint (planar): 베이스는 MoveIt 이 움직이지 않는다.  주행은 Nav2, 팔은 MoveIt.", fs=9.5)
     save(fig, "lesson08_groups.png")
 

@@ -115,7 +115,7 @@ def rel_added():
     ax.add_patch(Rectangle((6.0, 0.5), 7.7, 4.5, fc="#F3FAF3", ec="#7CB07C", lw=1.2, zorder=1))
     note(ax, 6.2, 4.75, "MJCF 에서 새로 더하는 것 (URDF 에는 없음)", bold=True, fs=11, color="#2e7d32")
     tiles_at(ax, [("freejoint floating_base", ["base_footprint 가", "세계에서 자유롭게 움직임"], C["green"]), ("actuator 18개", ["바퀴 velocity 2", "관절 position 16"], C["green"]),
-                  ("site lidar · camera 4", ["laser_link 에 레이 원점", "*_optical_frame 에 카메라"], C["green"]), ("option · default", ["timestep 2 ms · noslip · 마찰"], C["green"]),
+                  ("site lidar · camera 4", ["laser_link 에 ray 원점", "*_optical_frame 에 카메라"], C["green"]), ("option · default", ["timestep 2 ms · noslip · 마찰"], C["green"]),
                   ("부스 · 컵 · 마커", ["robotworld 패키지 · booth.yaml", "ArUco 텍스처 평면"], C["orange"]), ("contact exclude 110", ["이웃 링크끼리 충돌 무시"], C["orange"])],
              cols=3, x0=6.2, x1=13.5, y_top=4.5, gap=0.2, h=1.75, tfs=9.8, fs=8.0)
     note(ax, 0.3, 0.2, "실행할 때마다 다시 생성한다 (artifacts/mobile_generated/warehouse.xml).  MJCF 를 손으로 고치지 않는다.", fs=9.5)
@@ -241,7 +241,7 @@ def code_geom():
 def code_sensor():
     fig, ax = fig_ax(14, 4.2)
     note(ax, 0.3, 3.9, "센서 자리: URDF 링크 이름을 보고 site 와 camera 를 붙인다", bold=True, fs=12)
-    chain(ax, [("name == \"laser_link\"", ["<site name=\"lidar\"/>", "레이캐스트 원점"]), ("Physics.scan()", ["mj_multiRay 360줄", "group 0 만 맞춘다"]), ("/scan", ["frame_id laser_link", "10 Hz"])],
+    chain(ax, [("name == \"laser_link\"", ["<site name=\"lidar\"/>", "raycast 원점"]), ("Physics.scan()", ["mj_multiRay 360줄", "group 0 만 맞춘다"]), ("/scan", ["frame_id laser_link", "10 Hz"])],
           y=2.1, h=1.5, colors=[C["blue"], C["teal"], C["yellow"]], tfs=10.5, fs=8.4)
     chain(ax, [("name in *_optical_frame", ["<camera name=base_camera …/>", "quat 0 1 0 0 · fovy (cameras.yaml)"]), ("카메라 핸들러", ["Renderer 로 렌더", "같은 프로세스에서 검출"]), ("/vision/*", ["영상 토픽은 없음"])],
           y=0.4, h=1.5, colors=[C["blue"], C["teal"], C["yellow"]], tfs=10.5, fs=8.4)

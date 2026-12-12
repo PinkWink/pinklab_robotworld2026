@@ -39,7 +39,7 @@ def drift_overview():
     ax.add_patch(Rectangle((3.0, 2.95), 8.4, 1.85, fc="#F3FAF3", ec="#7CB07C", lw=1.2, zorder=1))
     note(ax, 3.15, 4.55, "MuJoCo 가 계산하는 실제 움직임", bold=True, fs=10, color=GREEN)
     xs = [3.2, 5.95, 8.7]
-    for x, (t, l) in zip(xs, [("바퀴-바닥 접촉 힘", "soft contact · 마찰"), ("몸체가 실제로 이동", "파고듦 · 끌림 포함"), ("/ground_truth", "world 기준 정답")]):
+    for x, (t, l) in zip(xs, [("바퀴-바닥 접촉 힘", "soft contact · 마찰"), ("몸체가 실제로 이동", "penetration · slip 포함"), ("/ground_truth", "world 기준 ground truth")]):
         rbox(ax, x, 3.1, 2.45, 1.2, t, [l], fc=C["green"], tfs=9.8, fs=8.4)
     for x in xs[:2]:
         arrow(ax, (x + 2.45, 3.7), (x + 2.75, 3.7))
@@ -80,7 +80,7 @@ def drift_contact():
     ax.text(cx - 1.75, cy + 1.55, "r = 82.5 mm", color="#B8860B", fontsize=9.5, fontweight="bold", zorder=6, ha="center")
     arrow(ax, (cx + 0.12, cy), (cx + 0.12, floor), color="#80DEEA", lw=1.8)
     ax.text(cx + 0.28, cy - 0.62, "실제로 구르는\n반지름 < r", color="#80DEEA", fontsize=8.8, fontweight="bold", zorder=6)
-    label(ax, cx + 1.95, floor - 0.25, "파고든 깊이 (과장해서 그림)", color=RED, fs=8.6)
+    label(ax, cx + 1.95, floor - 0.25, "penetration 깊이 (과장해서 그림)", color=RED, fs=8.6)
     arrow(ax, (cx + 0.55, 0.72), (cx + 0.3, floor - 0.08), color=RED, lw=1.2)
     tiles_at(ax, [("모델에서 잰 값 (정지 상태)", ["접촉 깊이 0.03 mm (바퀴마다)", "바퀴 중심 높이 = 바닥 + 82.47 mm (r = 82.5)", "solref 0.008 · solimp 0.95~0.99"], C["yellow"]),
                   ("직진 4 m 실측 (멈춘 뒤 남는 오차)", ["odom 4.0036 m · 실제 4.0029 m", "바퀴가 돈 만큼 다 가지 못함", "odom 이 0.018 % 길다 (1 m 에 0.18 mm)"], C["green"])],
@@ -114,7 +114,7 @@ def drift_turn():
     for dx, dy in ((0.8, 0.7), (0.8, -0.7), (-0.8, 0.7), (-0.8, -0.7)):
         v = np.array([-dy, dx]) / np.hypot(dx, dy) * 0.42
         arrow(ax, (cx + dx, cy + dy), (cx + dx + v[0], cy + dy + v[1]), color=RED, lw=1.4)
-    label(ax, cx - 1.9, cy, "캐스터 4개\n옆으로 끌림", color=RED, fs=8.6)
+    label(ax, cx - 1.9, cy, "캐스터 4개\n옆으로 slip", color=RED, fs=8.6)
     label(ax, cx, cy - half - 0.85, "점선 원 = track 0.4288 m 의 바퀴 궤적", fs=8.4)
     tiles_at(ax, [("odom 의 가정", ["두 바퀴가 track 끝에서 미끄러짐 없이 구른다", "da = (dr - dl) / track"], C["blue"]),
                   ("실제 (MuJoCo 접촉)", ["바퀴는 접지점에서 제자리 비틀림 (torsional friction)", "캐스터 4개도 옆으로 끌려온다 → 바퀴가 조금 헛돈다"], C["red"]),
@@ -195,7 +195,7 @@ def drift_measured():
     axs[1].set_ylabel("위치 오차 [cm]"); axs[1].set_title("위치 오차: 회전 뒤 직진에서 기울기가 커진다", fontsize=11)
     for a, v, u in ((axs[0], e_yaw[-1], "°"), (axs[1], e_pos[-1], " cm")):
         a.annotate(f"끝: {v:.2f}{u}", (s[-1], v), xytext=(-95, -4), textcoords="offset points", color=INK, fontsize=10, fontweight="bold")
-    fig.suptitle("실측 (사각형 1바퀴, 한 변 1 m, 같은 틱끼리 비교): 뾰족한 곳 = 움직이는 동안의 탄성 어긋남", fontsize=12, fontweight="bold", x=0.02, ha="left")
+    fig.suptitle("실측 (사각형 1바퀴, 한 변 1 m, 같은 tick 끼리 비교): 뾰족한 곳 = 움직이는 동안의 탄성 어긋남", fontsize=12, fontweight="bold", x=0.02, ha="left")
     fig.tight_layout()
     save(fig, "lesson03_drift_measured.png")
 
@@ -208,12 +208,12 @@ def drift_timing():
     fixed = np.r_[np.hypot(*(o[:-1, :2] - t[1:, :2]).T) * 100, np.nan]
     fig = plt.figure(figsize=(14, 4.8), dpi=150)
     ax = fig.add_axes([0.05, 0.13, 0.52, 0.72])
-    ax.plot(s, raw, color="#9e9e9e", lw=1.8, label="20 ms 이전 정답과 비교 (가짜 오차 포함)")
-    ax.plot(s, fixed, color=RED, lw=2.2, label="같은 틱의 정답과 비교")
+    ax.plot(s, raw, color="#9e9e9e", lw=1.8, label="20 ms 이전 ground truth 와 비교 (가짜 오차 포함)")
+    ax.plot(s, fixed, color=RED, lw=2.2, label="같은 tick 의 ground truth 와 비교")
     ax.set_xlabel("실제 주행 거리 [m]"); ax.set_ylabel("위치 오차 [cm]"); ax.grid(alpha=0.3); ax.legend(loc="upper left", fontsize=9)
-    ax.set_title("비교 시각이 한 틱 어긋나면 달리는 동안 오차가 부풀어 보인다", fontsize=11)
+    ax.set_title("비교 시각이 한 tick 어긋나면 달리는 동안 오차가 부풀어 보인다", fontsize=11)
     bx = fig.add_axes([0.6, 0.05, 0.39, 0.85]); bx.set_xlim(0, 5.6); bx.set_ylim(0, 4.8); bx.axis("off")
-    rbox(bx, 0.1, 3.05, 5.4, 1.45, "브리지는 같은 틱에 두 토픽을 낸다", ["/odom 다음에 /ground_truth (stamp 같음)", "/odom 을 받는 순간 손에 든 정답은 한 틱 전 것"], fc=C["grey"], tfs=10, fs=8.6, align="left")
+    rbox(bx, 0.1, 3.05, 5.4, 1.45, "브리지는 같은 tick 에 두 토픽을 낸다", ["/odom 다음에 /ground_truth (stamp 같음)", "/odom 을 받는 순간 손에 든 ground truth 는 한 tick 전 것"], fc=C["grey"], tfs=10, fs=8.6, align="left")
     rbox(bx, 0.1, 1.45, 5.4, 1.35, "가짜 오차 크기", ["0.3 m/s × 20 ms = 6 mm (달릴 때만)", "앞 결과 그래프의 높은 턱은 대부분 이것"], fc=C["yellow"], tfs=10, fs=8.6, align="left")
     rbox(bx, 0.1, 0.0, 5.4, 1.2, "규칙", ["두 값을 비교할 땐 header.stamp 가 같은 것끼리", "남는 0.2 cm 턱은 진짜 탄성 어긋남 (앞 그림)"], fc=C["green"], tfs=10, fs=8.6, align="left")
     save(fig, "lesson03_drift_timing.png")

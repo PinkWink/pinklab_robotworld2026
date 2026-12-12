@@ -156,7 +156,7 @@ def timeline():
     ax.set_yticks([2, 1, 0], ["대화 (LLM)", "Task Manager 단계", "PickPlace 단계"])
     ax.set_xlim(-2, end + 4)
     ax.set_ylim(-0.6, 2.5)
-    ax.set_xlabel("s (벽시계, 08_text_mission.py 출력)")
+    ax.set_xlabel("s (wall clock, 08_text_mission.py 출력)")
     ax.set_title(f"분홍 컵 미션: 대화 {talk:.0f} s + 실행 {end - base:.0f} s (실측)", fontsize=12)
     ax.grid(axis="x", alpha=0.3)
     save(fig, "lesson13_timeline.png")

@@ -345,7 +345,7 @@ if name in camera_frames:                       # {"base_camera_optical_frame": 
 ```
 
 - 센서는 URDF 에 없음 → 정해 둔 링크 이름을 만나면 그 body 에 붙임
-- `site` = 라이다 광선이 출발하는 점 (다음 글에서 사용)
+- `site` = 라이다 ray 가 출발하는 점 (다음 글에서 사용)
 - 카메라는 `*_optical_frame` 에 `quat 0 1 0 0` → 앞 글의 2링크 팔과 같은 규칙
 
 ### 액추에이터: URDF 에 없는 것을 mujoco.yaml 값으로 만든다
@@ -474,7 +474,7 @@ def publish_state(self, now):
     self.odom_pub.publish(odom)
 ```
 
-- `p.odom` = 바퀴 회전으로 계산한 위치 (참값이 아님 · 다음 글에서 계산 과정)
+- `p.odom` = 바퀴 회전으로 계산한 위치 (ground truth 가 아님 · 다음 글에서 계산 과정)
 - `frame_id` `odom` → `child_frame_id` `base_footprint`
 
 ### odom → base_footprint TF 발행 (코드) - publish_state 함수

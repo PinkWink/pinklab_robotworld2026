@@ -1,4 +1,4 @@
-## 1. 손끝(End-Effector)으로 움직이기
+## 1. end effector 로 움직이기
 
 ### 관절 공간에서 작업 공간으로
 
@@ -12,11 +12,11 @@
 
 ![GRASP_FORWARD: 손 축과 로봇 축](lesson09_grasp.png){width=1000}
 
-### IK: 손끝 자세 → 관절 7 개
+### IK: end effector 자세 → 관절 7 개
 
 ![solve_ik 흐름](lesson09_ik_concept.png){width=1000}
 
-### 같은 손끝, 다른 팔 모양
+### 같은 end effector, 다른 팔 모양
 
 ![같은 TCP (0.45, 0.20, 0.95) 에 대한 IK 해 4 개 (MuJoCo 렌더, 빨간 점 = 목표)](lesson09_ik_multi.png){width=1000}
 
@@ -105,7 +105,7 @@ time ./scripts/robotworld exec python lessons/05_moveit/ee_control.py cartesian 
 
 ![cartesian 전과 뒤](lesson09_run_cart.png){width=1000}
 
-### 손끝이 지나간 길
+### end effector 가 지나간 길
 
 ![demo 의 왼손 TCP 경로 (TF 실측): pose 는 곡선, cartesian 은 직선](lesson09_tcp_path.png){width=1000}
 
@@ -153,7 +153,7 @@ time ./scripts/robotworld exec python lessons/05_moveit/ee_control.py demo   # r
 
 ![demo 결과](lesson09_cli_demo.png){width=1000}
 
-### 움직이는 그림: demo 의 손끝 동작
+### 움직이는 그림: demo 의 end effector 동작
 
 ![demo (움직이는 그림)](lesson09_ee_demo.gif){width=720}
 
@@ -178,7 +178,7 @@ def make_pose(xyz, quat=GRASP_FORWARD):
     return pose
 ```
 
-- `GRASP_FORWARD`: 손끝이 앞 (+x) 을 향하고 손가락이 좌우 (y) 로 닫히는 수평 파지 방향
+- `GRASP_FORWARD`: end effector 가 앞 (+x) 을 향하고 손가락이 좌우 (y) 로 닫히는 수평 파지 방향
 - 위치 (x, y, z) 만 주면 방향은 기본값 → `Pose` 메시지 완성
 - `quat_from_axes`: 손 좌표축 세 개의 방향으로 quaternion (x, y, z, w) 계산
 
@@ -201,7 +201,7 @@ def solve_ik(self, side, pose, avoid_collisions=True):
 
 - 시드 = 현재 `/joint_states` 관절값 · IK 는 시드에서 출발해 수치적으로 해를 찾음
 - `ik_attempts` 12 번 반복 → 여러 해 중에서 고르기 위함
-- `avoid_collisions`: 충돌하는 해는 제외 · `tcp_link` = 목표 자세를 맞출 손끝 링크
+- `avoid_collisions`: 충돌하는 해는 제외 · `tcp_link` = 목표 자세를 맞출 end effector 링크
 
 ### 목표 자세 · 시작 관절로 /compute_ik 호출 - moveit_client.py solve_ik 함수
 
@@ -269,12 +269,12 @@ def move_joints(self, side, positions, timeout=60.0):   # 발췌
     for name, value in zip(self.arm_joints(side), positions):
         c.joint_constraints.append(JointConstraint(joint_name=name, position=float(value),
                                                    tolerance_above=0.001, tolerance_below=0.001, weight=1.0))
-    req.goal_constraints = [c]                                        # ± 0.001 rad → 손끝 약 1 mm (± 0.01 이면 수 mm ~ 1 cm)
+    req.goal_constraints = [c]                                        # ± 0.001 rad → end effector 약 1 mm (± 0.01 이면 수 mm ~ 1 cm)
     handle = wait(self.move.send_goal_async(goal), 10.0, "move_action goal")
     result = wait(handle.get_result_async(), timeout, "move_action result")
 ```
 
-- IK 로 검증한 관절값이 목표 → 허용 범위를 좁혀 손끝 오차 약 1 [mm]
+- IK 로 검증한 관절값이 목표 → 허용 범위를 좁혀 end effector 오차 약 1 [mm]
 - `wait`: 수락 10 [s] · 결과는 `timeout` (기본 60 [s]) 까지 대기
 
 ### Cartesian path 요청 - moveit_client.py move_cartesian 함수 발췌
@@ -286,13 +286,13 @@ def move_cartesian(self, side, waypoints, timeout=60.0):   # 발췌
     req.header.frame_id = "base_footprint"
     req.start_state.is_diff = True
     req.group_name, req.link_name = arm["group"], arm["tcp_link"]
-    req.waypoints = list(waypoints)                                  # 끝점 (자세는 GRASP_FORWARD)
+    req.waypoints = list(waypoints)                                  # end effector 의 waypoint (자세는 GRASP_FORWARD)
     req.max_step = float(m["cartesian_step"])                        # 1 cm 마다 IK
     req.jump_threshold = 0.0
     req.avoid_collisions = True
 ```
 
-- `/compute_cartesian_path`: 손끝이 waypoint 까지 직선으로 가는 궤적 계산
+- `/compute_cartesian_path`: end effector 가 waypoint 까지 직선으로 가는 궤적 계산
 - `max_step` 0.01 [m] 간격으로 IK 를 풀어 이음
 - `jump_threshold` 0 = 관절 급변 검사 끔
 
@@ -384,7 +384,7 @@ arms:
 ```
 
 - `moveit`: 계획 시간 [s] · 시도 횟수 · 속도 비율 · IK 반복 · 직선 간격 [m] · 최소 비율
-- `arms`: 팔마다 계획 그룹 · 손끝 링크 (`tcp_link`) · 그리퍼 컨트롤러 이름을 연결
+- `arms`: 팔마다 계획 그룹 · end effector 링크 (`tcp_link`) · 그리퍼 컨트롤러 이름을 연결
 
 ### 해 볼 것
 

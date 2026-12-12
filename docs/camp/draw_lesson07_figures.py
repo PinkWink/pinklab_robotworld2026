@@ -271,7 +271,7 @@ def dash_parts():
                ("③ 로봇", ["/odom 속도 · 위치 오차", "AMCL 표준편차 · 보이는 사람"], C["blue"]),
                ("④ 카메라", ["frame_tap 의 JPEG (MJPEG)", "+ /vision/detections 박스"], C["orange"]),
                ("⑤ 이벤트", ["상태가 바뀔 때만 한 줄", "도착 · 출발 · 순찰 완료"], C["yellow"]),
-               ("⑥ 연결 · 시간", ["SSE 연결 상태 · sim 시각", "실시간 비율 (sim ÷ 벽시계)"], C["purple"])], cols=3, y_top=4.3, h=1.75, tfs=11, fs=9)
+               ("⑥ 연결 · 시간", ["SSE 연결 상태 · sim 시각", "실시간 비율 (sim ÷ wall clock)"], C["purple"])], cols=3, y_top=4.3, h=1.75, tfs=11, fs=9)
     save(fig, "lesson07_dash_parts.png")
 
 
@@ -454,7 +454,7 @@ def rotate_problem():
         ox, oy = g["origin"]; n = g["data"].shape[0] * g["res"]
         ax.set_xlim(ox + 0.6, ox + n - 0.6); ax.set_ylim(oy + 0.6, oy + n - 0.6)
         ax.set_title(f"{title}  ·  v {o[4]:.2f} m/s", fontsize=10.5)
-    fig.suptitle("원인: 길이 상담 테이블 2 쪽 막힘 영역의 모서리를 스친다 → 멈춘 자리에서 footprint(빨강)가 막힘(검정)에 걸쳐 있다  (local costmap 실측)",
+    fig.suptitle("원인: 길이 상담 테이블 2 쪽 occupied 영역의 모서리를 스친다 → 멈춘 자리에서 footprint(빨강)가 occupied(검정)에 걸쳐 있다  (local costmap 실측)",
                  fontsize=11, fontweight="bold", x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     save(fig, "lesson07_rotate_problem.png")

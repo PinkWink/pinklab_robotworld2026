@@ -301,7 +301,7 @@ def codemap():
                ("spin()", ["110 – 125", "스텝 루프"], C["yellow"])],
           cols=7, y_top=3.7, gap=0.15, h=1.45, tfs=9.2, fs=8.2)
     note(ax, 0.3, 1.75, "주황 = ROS 2 → MuJoCo  ·  초록 = MuJoCo → ROS 2  ·  노랑 = 이 모두를 순서대로 부르는 루프", fs=9.5)
-    note(ax, 0.3, 1.3, "아래 절 순서: 준비 (__init__) → 시간 → 관절 상태 → 끝점 자세 → 영상 → 명령 → 루프", fs=9.5)
+    note(ax, 0.3, 1.3, "아래 절 순서: 준비 (__init__) → 시간 → 관절 상태 → end effector 자세 → 영상 → 명령 → 루프", fs=9.5)
     note(ax, 0.3, 0.85, "TF 코드가 없다.  minimal_bridge.py 에서 가장 길던 부분을 robot_state_publisher 가 대신한다.", fs=9.5)
     save(fig, "lesson01c_codemap.png")
 
@@ -310,7 +310,7 @@ def loop():
     fig, ax = fig_ax(14, 3.6)
     note(ax, 0.3, 3.3, "spin(): 한 바퀴 = 시뮬레이션 2 ms", bold=True, fs=12)
     spans = chain(ax, [("1  mj_step", ["물리 한 스텝"]), ("2  /clock", ["data.time 발행"]), ("3  상태", ["50 Hz 마다"]), ("4  영상", ["5 Hz 마다"]),
-                       ("5  spin_once", ["/cmd 콜백"]), ("6  sleep", ["벽시계에 맞춤"])],
+                       ("5  spin_once", ["/cmd 콜백"]), ("6  sleep", ["wall clock 에 맞춤"])],
                   y=1.35, h=1.25, gap=0.3, colors=[C["green"], C["teal"], C["green"], C["green"], C["orange"], C["grey"]], tfs=10.5, fs=8.8)
     xl, xr = (spans[0][0] + spans[0][1]) / 2, (spans[-1][0] + spans[-1][1]) / 2
     ax.plot([xr, xr], [1.35, 0.9], color=BROWN, lw=1.3); ax.plot([xr, xl], [0.9, 0.9], color=BROWN, lw=1.3)

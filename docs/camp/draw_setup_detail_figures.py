@@ -155,7 +155,7 @@ def launch_args():
     tiles(ax, [("rviz · viewer · moveit", ["기본 true · rviz · viewer 는 파일로도", "RViz · MuJoCo 창 · MoveIt 기동", "느리면 rviz:=false"], C["blue"]),
                ("profile", ["기본 sim_config.yaml 의 lite", "full · lite · minimal", "명령줄 값이 파일보다 우선"], C["yellow"]),
                ("spawn", ["기본 원점", "pick_table · place_table · rack_c …", "또는 X,Y,YAW · AMCL 초기 위치도 함께"], C["green"]),
-               ("locate", ["기본 truth (시뮬레이터 정답)", "vision = 카메라 검출", "운반 스킬의 물체 위치"], C["orange"]),
+               ("locate", ["기본 truth (시뮬레이터 ground truth)", "vision = 카메라 검출", "운반 스킬의 물체 위치"], C["orange"]),
                ("camera_handler", ["기본 LecturePipeline", "시뮬레이터 안 Python 핸들러", "none = 렌더 안 함"], C["purple"]),
                ("actors", ["기본 패키지 정의", "사람 · 소품", "none = 빈 창고"], C["red"]),
                ("map", ["기본 패키지 지도", "map:='' 이면 SLAM + Nav2", ""], C["grey"])],
@@ -239,7 +239,7 @@ def interfaces():
                ("스킬 · 실행기 액션", ["/pick_place  (object, from, to, arm, phase)", "/execute_command  ← command_executor", "/execute_plan  ← task_manager"], C["green"]),
                ("검출 결과", ["/vision/detections  /vision/markers", "카메라 핸들러 출력 · 영상 토픽 없음"], C["yellow"]),
                ("대화", ["/warehouse/utterance  사용자 문장", "/warehouse/narration  로봇 답", "콘솔 · 웹 대시보드"], C["orange"]),
-               ("배우 · 정답 (평가용)", ["/warehouse/actor_states  /warehouse/set_actor", "/ground_truth  /warehouse/object_poses"], C["grey"])],
+               ("배우 · ground truth (평가용)", ["/warehouse/actor_states  /warehouse/set_actor", "/ground_truth  /warehouse/object_poses"], C["grey"])],
           cols=3, y_top=4.8, h=2.1, gap=0.3, tfs=11, fs=8.6)
     save(fig, "setup_interfaces.png")
 
@@ -502,7 +502,7 @@ def interfaces():
                ("스킬 · 실행기 액션", ["/pick_place  (object, from, to, arm, phase)", "/execute_plan  ← task_manager (start 에 포함)"], C["green"]),
                ("검출 결과", ["/vision/markers  (도킹용 ArUco)", "카메라 핸들러 출력 · 영상 토픽 없음"], C["yellow"]),
                ("대화", ["/warehouse/utterance  사용자 문장", "/warehouse/narration  로봇 답", "콘솔 · 웹 FMS"], C["orange"]),
-               ("정답 (평가용)", ["/ground_truth  /warehouse/object_poses"], C["grey"])],
+               ("ground truth (평가용)", ["/ground_truth  /warehouse/object_poses"], C["grey"])],
           cols=3, y_top=4.8, h=2.1, gap=0.3, tfs=11, fs=8.6)
     save(fig, "setup_interfaces.png")
 

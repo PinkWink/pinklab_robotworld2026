@@ -351,7 +351,7 @@ planner_server:
 ```
 
 - NavFn 을 A* 로 사용 · 격자 지도 위의 최단 경로
-- `tolerance: 0.15`: 목표 칸이 막혀 있으면 15 cm 안의 다른 칸으로
+- `tolerance: 0.15`: 목표 칸이 occupied 이면 15 cm 안의 다른 칸으로
 - `allow_unknown`: 지도에 없는 칸도 지나갈 수 있음
 
 ### RViz 목표 버튼 - navigation.rviz 발췌

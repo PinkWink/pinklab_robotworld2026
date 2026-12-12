@@ -148,7 +148,7 @@ def latency():
         s = [r["seconds"] for r in run["rows"]]
         ax.hist(s, bins=np.arange(0.4, 2.6, 0.1), histtype="step", lw=2, color=[BLUE, GREEN, ORANGE][k],
                 label=f"{k + 1} 회차: 평균 {np.mean(s):.2f} s · 최대 {max(s):.2f} s")
-    ax.set_xlabel("문장 하나 변환 시간 (s, 벽시계)")
+    ax.set_xlabel("문장 하나 변환 시간 (s, wall clock)")
     ax.set_ylabel("문장 수")
     ax.set_title("LLM 호출 지연 (실측): 실시간 제어에는 못 쓰고, 명령 해석에는 충분하다", fontsize=12)
     ax.legend(fontsize=9.5)

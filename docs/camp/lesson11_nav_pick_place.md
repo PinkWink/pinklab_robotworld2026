@@ -239,7 +239,7 @@ def marker(self, marker_id, max_age=1.5, since=None):
     ...
 ```
 
-- `max_age`: 받은 지 얼마나 됐나 (벽시계) · `since`: 언제 찍혔나 (sim 시간)
+- `max_age`: 받은 지 얼마나 됐나 (wall clock) · `since`: 언제 찍혔나 (sim 시간)
 - 느린 PC 는 찍은 지 한참 뒤에 발행 → 방금 받았어도 회전 중 영상일 수 있음
 
 ### 멈춘 뒤 찍힌 마커 쌍 기다리기 - nav_client.py wait_markers 함수 발췌
@@ -264,12 +264,12 @@ def wait_markers(self, ids, timeout=10.0, search=True, need=2, max_age=0.7):
 
 ```python
 # src/warehouse_skills/warehouse_skills/nav_client.py
-deadline = self.now() + abs(angle) / speed + 3.0                # sim 시간 (전: 벽시계 → 느린 PC 에서 90° 가 80° 로 끊김)
+deadline = self.now() + abs(angle) / speed + 3.0                # sim 시간 (전: wall clock → 느린 PC 에서 90° 가 80° 로 끊김)
 guard = time.monotonic() + 4 * (abs(angle) / speed + 3.0)       # 시뮬레이터가 멈췄을 때만
 ```
 
 - `deadline` = 예상 회전 시간 + 3 s · 오도메트리와 같은 sim 시계로 잼
-- `guard`: 시뮬레이터가 멈추면 sim 시간도 멈춤 → 벽시계로 한 번 더 막음
+- `guard`: 시뮬레이터가 멈추면 sim 시간도 멈춤 → wall clock 으로 한 번 더 막음
 
 ### 목표 각도까지 돌기 - nav_client.py turn 함수 발췌
 

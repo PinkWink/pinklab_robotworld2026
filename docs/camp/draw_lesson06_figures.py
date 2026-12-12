@@ -65,8 +65,8 @@ def scenario():
 def flow():
     fig, ax = fig_ax(14, 6.2)
     note(ax, 0.3, 5.9, "움직이는 관람객를 피하는 흐름: 보고 → 칠하고 → 다시 계획하고 → 속도를 고른다", bold=True, fs=12)
-    row1 = [("① /scan", ["라이다 360점 · 10 Hz"], C["teal"]), ("② obstacle_layer", ["맞은 칸 = 막힘 (marking)", "지나간 칸 = 비움 (clearing)"], C["orange"]),
-            ("③ inflation_layer", ["막힌 칸 둘레 0.55 m", "가까울수록 비쌈"], C["yellow"])]
+    row1 = [("① /scan", ["라이다 360점 · 10 Hz"], C["teal"]), ("② obstacle_layer", ["맞은 칸 = occupied (marking)", "지나간 칸 = free (clearing)"], C["orange"]),
+            ("③ inflation_layer", ["occupied 칸 둘레 0.55 m", "가까울수록 비쌈"], C["yellow"])]
     for k, (tt, l, fc) in enumerate(row1):
         rbox(ax, 0.3 + k * 3.4, 4.0, 3.0, 1.4, tt, l, fc=fc, tfs=10.5, fs=8.4)
         if k < 2:
@@ -84,14 +84,14 @@ def flow():
     note(ax, 0.3, 2.9, "매 주기 반복", fs=9.4, color=BROWN, bold=True)
     note(ax, 0.3, 2.45, "관람객의 '속도' 는", fs=9.2)
     note(ax, 0.3, 2.05, "어디에도 없다.", fs=9.2)
-    note(ax, 0.3, 1.65, "지금 막힌 칸만 본다.", fs=9.2)
+    note(ax, 0.3, 1.65, "지금 occupied 인 칸만 본다.", fs=9.2)
     note(ax, 0.3, 0.3, "Planner 는 global costmap, Controller 는 local costmap 을 본다. 둘 다 같은 /scan 으로 관람객를 칠한다. Planner 는 지금 경로가 막혔을 때만 새로 그린다.", fs=9.4)
     save(fig, "lesson06_flow.png")
 
 
 def mark_clear():
     fig, ax = fig_ax(14, 4.8)
-    note(ax, 0.3, 4.5, "obstacle_layer: 레이가 멈춘 칸은 칠하고(marking), 레이가 지나간 칸은 지운다(clearing)", bold=True, fs=12)
+    note(ax, 0.3, 4.5, "obstacle_layer: ray 가 멈춘 칸은 칠하고(marking), ray 가 지나간 칸은 지운다(clearing)", bold=True, fs=12)
     ax.set_aspect("equal")
     for k, (title, px) in enumerate((("t: 관람객가 여기 있다", 6), ("t + 1 s: 관람객가 옆으로 갔다", None))):
         x0 = 0.5 + k * 6.9
@@ -155,7 +155,7 @@ def mujoco_sequence():
 def wide_view():
     fig, ax = plt.subplots(figsize=(10, 9.4), dpi=150)
     ax.imshow(Image.open(FR / "crossing_s10.png").crop(WIDE)); ax.axis("off")
-    ax.set_title("Global Costmap 을 켠 화면 (10 s): 관람객 · 테이블 · 테이블 다리가 모두 막힘으로 칠해진다\n초록 = 북쪽으로 바꾼 /plan", fontsize=11)
+    ax.set_title("Global Costmap 을 켠 화면 (10 s): 관람객 · 테이블 · 테이블 다리가 모두 occupied 로 칠해진다\n초록 = 북쪽으로 바꾼 /plan", fontsize=11)
     fig.tight_layout()
     save(fig, "lesson06_rviz_wide.png")
 
@@ -280,7 +280,7 @@ def headon_mujoco():
 
 def why_late():
     fig, ax = fig_ax(14, 4.8)
-    note(ax, 0.3, 4.5, "왜 마주 오는 사람은 늦게 피하나: Nav2 기본 구성은 '지금 막힌 칸' 만 본다", bold=True, fs=12)
+    note(ax, 0.3, 4.5, "왜 마주 오는 사람은 늦게 피하나: Nav2 기본 구성은 '지금 occupied 인 칸' 만 본다", bold=True, fs=12)
     tiles(ax, [("속도 예측 없음", ["costmap 에는 위치만 있고 속도가 없다", "Planner 는 사람이 '지금' 있는 자리를 피한다", "사람이 다가오면 그 자리가 계속 다가온다"], C["red"]),
                ("가까워져야 반응", ["DWB 는 1.7 s 앞만 굴려 본다 (0.5 m 남짓)", "inflation 0.55 m 안에 들어와야 비싸진다", "마주 오면 1.5 m 에서 반응 → 이미 늦음"], C["orange"]),
                ("가로지르면 괜찮았다", ["사람이 옆으로 빠져 나가 자리가 비워진다", "로봇은 제자리에서 돌아 관람객 뒤로 지나감", "최소 거리 1.00 m"], C["green"])],

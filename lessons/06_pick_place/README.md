@@ -35,7 +35,7 @@
 | 액션 정의 (goal.phase = all / pick / place) | `warehouse_interfaces/action/PickPlace.action` |
 | 상태 기계: pick 절반 / place 절반, 든 물체 기억(`held`) | `pick_place_server.py` `do_pick()`, `do_place()`, `execute()` |
 | 도킹(마커 쌍 → 축 위치, 시각 서보, blind 구간) | `nav_client.py` `geometry()`, `dock()` |
-| 물체 위치(정답 / 카메라) | `locate.py` `TruthLocator`, `VisionLocator` (같은 TF 로 되돌려 AMCL 오차 상쇄) |
+| 물체 위치(ground truth / 카메라) | `locate.py` `TruthLocator`, `VisionLocator` (같은 TF 로 되돌려 AMCL 오차 상쇄) |
 | 파지: pre-grasp IK → 직선 접근 → 그리퍼 → attach → 들기 | `pick_place_server.py` `grasp()` 약 30줄 |
 | 놓기: 빈 슬롯 → 내리기 → 열기 → detach | `free_slot_offset()`, `place()` |
 | 파라미터(높이 여유, 손가락 폐쇄 범위, 슬롯 간격, 도킹 거리) | `config/skills.yaml` |

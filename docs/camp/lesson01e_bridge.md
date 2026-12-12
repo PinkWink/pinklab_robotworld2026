@@ -93,7 +93,7 @@ python lessons/01_mujoco_ros2/mujoco_basics.py
 
 ![주고받는 정보](lesson01c_exchange.png){width=1000}
 
-- 나가는 것 넷: 시각 · 관절 상태 · 끝점 자세 · 영상
+- 나가는 것 넷: 시각 · 관절 상태 · end effector 자세 · 영상
 - 들어오는 것 하나: 관절 목표
 - 모두 토픽 · 한 프로세스가 물리와 ROS 2 를 함께 처리
 
@@ -177,7 +177,7 @@ def publish_joints(self, t):
 - `qfrc_actuator`: 액추에이터가 낸 관절 토크 [N·m]
 - 이 메시지 하나로 `robot_state_publisher` 가 모든 링크의 TF 계산
 
-### 끝점 자세: 월드 기준 → base_link 기준 (코드) - publish_tip_pose 함수 앞부분
+### end effector 자세: 월드 기준 → base_link 기준 (코드) - publish_tip_pose 함수 앞부분
 
 ```python
 # lessons/01_mujoco_ros2/urdf_bridge.py
@@ -194,7 +194,7 @@ def publish_tip_pose(self, t):
 - ROS 2 는 "어느 프레임에서 본" 자세를 씀 → 기준 body 의 역회전을 곱함
 - `mju_*` 함수: 결과를 첫 인자 배열에 씀
 
-### 끝점 자세: 메시지 채우기 (코드) - publish_tip_pose 함수 뒷부분
+### end effector 자세: 메시지 채우기 (코드) - publish_tip_pose 함수 뒷부분
 
 ```python
 # lessons/01_mujoco_ros2/urdf_bridge.py
@@ -283,7 +283,7 @@ def spin(self):
 ```
 
 - `spin_once(timeout_sec=0)`: 기다리지 않고 도착한 콜백만 처리 → 콜백은 항상 스텝 사이
-- `lag`: 시뮬레이션이 벽시계보다 앞선 만큼 쉼 · 지우면 낼 수 있는 최대 속도로 돎
+- `lag`: 시뮬레이션이 wall clock 보다 앞선 만큼 쉼 · 지우면 낼 수 있는 최대 속도로 돎
 
 ## 4. 실행하고 확인하기
 
@@ -377,7 +377,7 @@ ros2 topic echo --once /joint_states
 - 목표 0.6 인데 0.640: 위치 제어기(kp 30)가 중력을 받치느라 생긴 처짐
 - effort -1.21 N·m = 그때 joint1 액추에이터가 내는 토크
 
-### 터미널 3: 시뮬레이터가 계산한 끝점 자세
+### 터미널 3: 시뮬레이터가 계산한 end effector 자세
 
 ```bash
 ros2 topic echo --once /tip_pose
@@ -387,7 +387,7 @@ ros2 topic echo --once /tip_pose
 
 ![tip pose](lesson01c_t_tip.png){width=1000}
 
-### 터미널 3: ROS 2 가 URDF 로 계산한 끝점 자세
+### 터미널 3: ROS 2 가 URDF 로 계산한 end effector 자세
 
 ```bash
 ros2 run tf2_ros tf2_echo base_link camera_optical_frame

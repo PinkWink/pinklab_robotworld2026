@@ -47,7 +47,7 @@ ros2 topic pub -1 /cmd std_msgs/msg/Float64MultiArray "{data: [0.0, 0.0]}"
 3. 50 Hz 마다 `/joint_states` 와 `/tf` (base_link → link1 → link2 → camera_link). TF 는 MuJoCo 의 `xpos` / `xquat` 에서 부모 기준 상대 자세로 계산한다.
 4. 5 Hz 마다 카메라 렌더 → `sensor_msgs/Image` 로 발행.
 5. `spin_once` 로 `/cmd` 콜백을 처리 → `data.ctrl` 에 목표 각도를 넣는다. 액추에이터가 위치 제어를 한다.
-6. 벽시계와 맞춰 잔다 → 실시간.
+6. wall clock 과 맞춰 잔다 → 실시간.
 
 Gazebo 라면 이 일을 `gz_ros2_control` 과 센서 플러그인이 한다. MuJoCo 에는 그런 플러그인이 없어서 Python 루프로 직접 쓴다. 대신 무엇이 언제 나가는지 코드 한 화면에서 다 보인다.
 
@@ -85,6 +85,6 @@ python lessons/01_mujoco_ros2/urdf_to_mjcf.py                    # 변환 + MJCF
 python lessons/01_mujoco_ros2/urdf_bridge.py --viewer
 ros2 launch lessons/01_mujoco_ros2/view_urdf.launch.py sim:=true
 ros2 topic pub -1 /cmd std_msgs/msg/Float64MultiArray "{data: [0.6, 1.5]}"
-ros2 topic echo --once /tip_pose                                 # MuJoCo 가 계산한 끝점
-ros2 run tf2_ros tf2_echo base_link camera_optical_frame         # URDF 로 계산한 끝점 (같아야 한다)
+ros2 topic echo --once /tip_pose                                 # MuJoCo 가 계산한 end effector
+ros2 run tf2_ros tf2_echo base_link camera_optical_frame         # URDF 로 계산한 end effector (같아야 한다)
 ```

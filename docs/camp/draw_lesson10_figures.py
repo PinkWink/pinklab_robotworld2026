@@ -127,7 +127,7 @@ def panel_row(items, out, view=REAR):
 # ================================================================ 1. 개념
 def why():
     fig, ax = fig_ax(14, 4.4)
-    note(ax, 0.3, 4.1, "⑧ 은 손끝 하나를 움직였다 → ⑨ 는 도킹 · 인식 · 팔 동작을 하나의 '스킬' 로 묶는다", bold=True, fs=12)
+    note(ax, 0.3, 4.1, "⑧ 은 end effector 하나를 움직였다 → ⑨ 는 도킹 · 인식 · 팔 동작을 하나의 '스킬' 로 묶는다", bold=True, fs=12)
     tiles(ax, [("이동 + 도킹", ["Nav2 는 테이블 앞 (사전 도킹 지점) 까지", "마지막 1 m 는 ArUco 마커 쌍으로 정밀 접근", "잔차 1 cm 이내"], C["blue"]),
                ("인식", ["카메라 (YOLO + 깊이) 가 컵 위치를 준다", "map 좌표 → base_footprint 로 되돌림", "컵 dx · dy · z (m)"], C["yellow"]),
                ("팔 + 그리퍼", ["⑧ 의 pose · cartesian · gripper 를 순서대로", "pre-grasp → 접근 → 잡기 → 들기", "놓기는 그 반대"], C["green"])],
@@ -229,7 +229,7 @@ def dock_concept():
         ax.plot([x, x], [1.2, 2.3], color=col, lw=2.2)
         ax.text(x + (0.12 if ha == "left" else -0.12), 1.3, txt, color=col, fontsize=9, ha=ha, va="bottom")
     rbox(ax, 9.9, 1.0, 3.8, 3.4, "속도 명령 (0.1 s 마다)", ["v = 0.6 × (along - 0.56)", "   (0.03 ~ 0.10 m/s)", "w = 1.2 × side / along",
-                                                        "   + 0.4 × turn", "새 마커 쌍이 없으면 정지", "timeout_s 180 (벽시계)"], fc=C["yellow"], align="left", dy=0.42, fs=9.2)
+                                                        "   + 0.4 × turn", "새 마커 쌍이 없으면 정지", "timeout_s 180 (wall clock)"], fc=C["yellow"], align="left", dy=0.42, fs=9.2)
     save(fig, "lesson10_dock_concept.png")
 
 
@@ -401,7 +401,7 @@ def hold_graph():
     ax.set_ylabel("mm")
     ax.legend(loc="lower right", fontsize=9)
     ax.grid(alpha=0.3)
-    ax.set_title("pick 동안 손가락 · 손끝 높이 · 컵 높이 (실측)", fontsize=12, pad=10)
+    ax.set_title("pick 동안 손가락 · end effector 높이 · 컵 높이 (실측)", fontsize=12, pad=10)
     ax = axes[1]
     ax.plot(tt, tz, color=ORANGE, lw=2, label="오른손 TCP z (TF, base_footprint)")
     ax.plot(to, pz, color=RED, lw=2, ls="--", label="빨간 컵 중심 z (/warehouse/object_poses)")
@@ -444,7 +444,7 @@ def code_flow():
 def params():
     fig, ax = fig_ax(14, 4.6)
     note(ax, 0.3, 4.35, "skills.yaml: 이 페이지에서 쓰는 값", bold=True, fs=12)
-    tiles(ax, [("dock", ["target_dx 0.43 · visual_end_dx 0.80", "max_speed 0.10 · blind_speed 0.06", "gain 0.6 · lateral 1.2 · heading 0.4", "timeout_s 180 (벽시계)"], C["blue"]),
+    tiles(ax, [("dock", ["target_dx 0.43 · visual_end_dx 0.80", "max_speed 0.10 · blind_speed 0.06", "gain 0.6 · lateral 1.2 · heading 0.4", "timeout_s 180 (wall clock)"], C["blue"]),
                ("grasp", ["pre_offset_x -0.10 · z_offset 0.02", "lift_z 0.04 · retreat_x -0.14", "open 0.044 · close 0.012", "close_min 0.016 ~ close_max 0.028"], C["green"]),
                ("place", ["pre_offset_x -0.12 · drop_z 0.004", "slots [0.15, 0, -0.15] (음료대)", "x_from_edge 0.055", "carry_pose carry"], C["yellow"])],
           cols=3, y_top=3.9, gap=0.3, h=2.6, tfs=11, fs=9)
@@ -628,7 +628,7 @@ def hold_graph():
     ax.axhspan(16, 28, color=GREEN, alpha=0.12)
     ax.text(t[0] + 0.3, 27, "close_min 16 ~ close_max 28 mm: 이 안에서 멈추면 '잡음'", color=GREEN, fontsize=9, va="top")
     ax.set_ylabel("mm"); ax.legend(loc="lower right", fontsize=9); ax.grid(alpha=0.3)
-    ax.set_title("pick 동안 손가락 · 손끝 높이 · 컵 높이 (실측)", fontsize=12, pad=10)
+    ax.set_title("pick 동안 손가락 · end effector 높이 · 컵 높이 (실측)", fontsize=12, pad=10)
     ax = axes[1]
     ax.plot(tt, tz, color=ORANGE, lw=2, label="왼손 TCP z (TF, base_footprint)")
     ax.plot(to, pz, color="#DE6BA6", lw=2, ls="--", label="분홍 컵 중심 z (/warehouse/object_poses)")

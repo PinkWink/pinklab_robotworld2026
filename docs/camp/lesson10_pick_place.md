@@ -82,7 +82,7 @@ time ./scripts/robotworld exec python lessons/06_pick_place/pick_then_place.py p
 
 ![pre-grasp · grasp · lift · carry (오프스크린 렌더)](lesson10_run_grasp.png){width=1000}
 
-### 손가락 · 손끝 · 컵 높이
+### 손가락 · end effector · 컵 높이
 
 ![pick 동안 손가락 간격, 왼손 TCP z, 컵 z (실측)](lesson10_hold_graph.png){width=1000}
 
@@ -177,7 +177,7 @@ else:
 ```python
 # src/warehouse_skills/warehouse_skills/pick_place_server.py execute (이어서)
 if which == "pick":
-    lifted = float(fz - top_z)                                # 컵이 윗면보다 얼마나 위에 있나 (정답 위치)
+    lifted = float(fz - top_z)                                # 컵이 윗면보다 얼마나 위에 있나 (ground truth 위치)
     result.success = bool(lifted > 0.02)
     if result.success:
         self.held = {"name": name, "arm": arm}
@@ -187,7 +187,7 @@ else:
     result.success = bool(placed < 0.08 and fz > st["top_z"])
 ```
 
-- 성공은 명령이 아니라 결과로 판정: 시뮬레이터 정답 위치 `fx` · `fy` · `fz` 사용
+- 성공은 명령이 아니라 결과로 판정: 시뮬레이터 ground truth 위치 `fx` · `fy` · `fz` 사용
 - pick: 윗면보다 2 cm 넘게 들림 · place: 슬롯 중심 8 cm 안 + 윗면 위 (스테이션 좌표 along · lateral 로 비교)
 
 ### 물체 · 팔 고르고 도킹 - pick_place_server.py do_pick 함수 발췌
@@ -225,7 +225,7 @@ def do_pick(self, goal, feedback):
 
 ```python
     # src/warehouse_skills/warehouse_skills/pick_place_server.py do_pick (이어서)
-    cx, cy, cz = (float(v) for v in self.cfg["carry_tcp"])    # carry 자세의 손끝 위치 (0.34, 0.153, 0.86)
+    cx, cy, cz = (float(v) for v in self.cfg["carry_tcp"])    # carry 자세의 end effector 위치 (0.34, 0.153, 0.86)
     try:
         self.moveit.move_cartesian(arm, [make_pose([cx, cy if arm == "left" else -cy, cz])])   # 손 방향 그대로 직선으로 당김
     except SkillError as error:
@@ -243,7 +243,7 @@ def do_pick(self, goal, feedback):
 
 ```python
 # src/warehouse_skills/warehouse_skills/nav_client.py
-end = time.monotonic() + float(d["timeout_s"])                # 180 s (벽시계)
+end = time.monotonic() + float(d["timeout_s"])                # 180 s (wall clock)
 while time.monotonic() < end:
     f = self.fixes(ids, max_age=0.8)                          # 0.8 s 안에 찍힌 마커만
     if len(f) < 2:                                            # 쌍이 아니면 멈추고 기다림
@@ -347,7 +347,7 @@ for pre in offsets:                                           # -0.10, -0.06, -0
 
 ```python
 # src/warehouse_skills/warehouse_skills/moveit_client.py
-found = self.ik_solutions(side, pose, seeds=seeds)            # 같은 손끝 자세의 여러 관절 해 (가까운 것부터)
+found = self.ik_solutions(side, pose, seeds=seeds)            # 같은 end effector 자세의 여러 관절 해 (가까운 것부터)
 for sol in found:
     fraction, _, _ = self.plan_cartesian(side, waypoints, start=sol)   # 움직이지 않고 계획만
     if fraction < need:                                       # 0.9: 직선 접근이 끝까지 안 되는 해
@@ -359,7 +359,7 @@ self.move_joints(side, chosen)
 self.move_cartesian(side, waypoints)
 ```
 
-- 손끝 자세 하나에 관절 해가 여러 개 · 어떤 해에서는 직선 경로가 관절 한계에 걸려 중간에 끊김
+- end effector 자세 하나에 관절 해가 여러 개 · 어떤 해에서는 직선 경로가 관절 한계에 걸려 중간에 끊김
 - 해마다 직선 경로를 먼저 계획해 보고, 되는 해로만 팔을 움직임
 - 발췌에서 뺀 부분: `then` 까지는 안 되는 해를 예비로 두기 · 하나도 없으면 `SkillError`
 
@@ -455,7 +455,7 @@ carry_tcp: [0.34, 0.153, 0.86]
 
 - 놓는 자리는 스테이션마다 `stations.<이름>.slots` 로 정함 (음료대 15 cm 간격 · 둥근 상담 테이블 10 cm 간격) · `slot_offsets_y` 는 기본값
 - `x_from_edge`: 스테이션 가장자리에서 5.5 cm 안쪽
-- `carry_pose` · `carry_tcp`: 컵을 든 채 후진 · 이동할 때의 팔 자세와 그때 손끝 위치 (손 방향은 집을 때와 같음)
+- `carry_pose` · `carry_tcp`: 컵을 든 채 후진 · 이동할 때의 팔 자세와 그때 end effector 위치 (손 방향은 집을 때와 같음)
 
 ### 해 볼 것
 

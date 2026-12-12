@@ -103,12 +103,12 @@ ros2 topic echo --once /patrol/status         # 순찰 중에 실행
 - 처음 정한 순서(인포 → 입구 → 교실1 → 약국 → home)에서는 둘째 구간에서 순찰 실패
 - controller 가 "Failed to make progress" 를 되풀이하고, 제자리 회전 · 대기(복구 동작) 뒤에도 같은 자리
 
-### 원인: 막힘 영역의 모서리에서 방향을 틀어야 한다
+### 원인: occupied 영역의 모서리에서 방향을 틀어야 한다
 
 ![local costmap 과 footprint: 멈춘 자리](lesson07_rotate_problem.png){width=1000}
 
 - 인포에서 입구로 가는 길은 상담 테이블 2 를 서쪽으로 돌아 내려가는 길 하나뿐
-- 그 모서리 (5.95, −3.54) 에서 멈춘 로봇의 footprint 가 막힘 영역에 걸쳐 있음 → controller 가 고를 수 있는 속도가 없음
+- 그 모서리 (5.95, −3.54) 에서 멈춘 로봇의 footprint 가 occupied 영역에 걸쳐 있음 → controller 가 고를 수 있는 속도가 없음
 - 사람이 길을 막은 것이 아니라 경로와 로봇 크기의 문제
 
 ### 해결: 순찰 순서 바꾸기

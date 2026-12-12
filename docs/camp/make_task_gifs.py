@@ -137,8 +137,8 @@ def moveit_ready():      # lesson 08: `arm both ready` executed by the MuJoCo tr
 
 def ee_demo():           # lesson 09: ready -> IK pose -> straight down -> grip -> straight up  (times from draw_lesson09_figures.py)
     arm("ee_demo.pkl", "lesson09_ee_demo.gif", 64.5, 84.0, 0.16,
-        [(0, "운반 자세에서 시작"), (65.6, "ready 자세로 (관절 목표)"), (69.6, "IK: 손끝을 목표 위치 · 자세로"),
-         (74.96, "Cartesian: 손끝을 똑바로 아래로"), (76.05, "그리퍼 닫기 · 열기"), (76.2, "Cartesian: 똑바로 위로"), (77.4, "운반 자세로 돌아간다"), (83.0, "끝")])
+        [(0, "운반 자세에서 시작"), (65.6, "ready 자세로 (관절 목표)"), (69.6, "IK: end effector 를 목표 위치 · 자세로"),
+         (74.96, "Cartesian: end effector 를 똑바로 아래로"), (76.05, "그리퍼 닫기 · 열기"), (76.2, "Cartesian: 똑바로 위로"), (77.4, "운반 자세로 돌아간다"), (83.0, "끝")])
 
 
 def pick_place():        # lesson 10: the robot starts in front of the drinks stand, so no Nav2 travel

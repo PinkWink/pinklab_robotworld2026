@@ -48,7 +48,7 @@ def compare():
     cols = [("Gazebo (gz-sim)", C["yellow"]), ("MuJoCo", C["green"]), ("Isaac Sim", C["blue"])]
     rows = [("만든 곳", ["Open Robotics (OSRF)", "Google DeepMind", "NVIDIA (Omniverse)"]),
             ("물리", ["엔진 교체형 · 기본 DART", "자체 엔진 · 부드러운 접촉", "PhysX · GPU 가속"]),
-            ("화면", ["OGRE 렌더 · 센서 플러그인", "내장 OpenGL · 단순하고 가벼움", "RTX 레이트레이싱 · 사실적"]),
+            ("화면", ["OGRE 렌더 · 센서 플러그인", "내장 OpenGL · 단순하고 가벼움", "RTX ray tracing · 사실적"]),
             ("모델 형식", ["SDF (URDF 변환)", "MJCF (URDF 읽기 가능)", "USD (URDF 가져오기)"]),
             ("ROS 2 연결", ["ros_gz_bridge · gz_ros2_control", "브리지를 직접 작성 (이 과정)", "ROS 2 Bridge 확장 내장"]),
             ("필요한 PC", ["보통 · GUI 가 무거움", "노트북 CPU · 내장 그래픽", "RTX GPU 필수 · 고사양"]),

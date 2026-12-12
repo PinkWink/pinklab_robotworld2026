@@ -214,7 +214,7 @@ def main(args=None):   # 발췌
 - `both_arms` 는 두 팔 그룹을 묶은 그룹 → 14 관절을 한 번에 계획
 - 그리퍼는 손가락 관절 1 개짜리 별도 그룹
 
-### 이름 자세 · 엔드이펙터 · 충돌 제외 - mobile_openarm.srdf 발췌
+### 이름 자세 · end effector · 충돌 제외 - mobile_openarm.srdf 발췌
 
 ```xml
 <!-- src/mobile_openarm_moveit_config/config/mobile_openarm.srdf (이어서) -->

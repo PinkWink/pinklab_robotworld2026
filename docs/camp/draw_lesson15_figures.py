@@ -229,7 +229,7 @@ def timeline():
     ax.set_xlim(0, longest * 1.1)
     ax.set_ylim(-0.75, 2.7)
     ax.set_yticks([])
-    ax.set_xlabel("실행 시작부터 (s, 벽시계)")
+    ax.set_xlabel("실행 시작부터 (s, wall clock)")
     ax.set_title("단계별 시간과 실행 뒤의 컵 위치표 (실측, 처음 표: 세 컵 모두 음료대)", fontsize=11)
     ax.legend(handles=[Patch(color=c, alpha=0.85, label=k) for k, c in cols.items()], loc="upper right", ncol=3, fontsize=9)
     ax.grid(axis="x", alpha=0.3)

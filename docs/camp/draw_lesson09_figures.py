@@ -109,10 +109,10 @@ T_CLOSED = None
 # ================================================================ 1. 개념
 def why():
     fig, ax = fig_ax(14, 4.4)
-    note(ax, 0.3, 4.1, "⑦ 은 이름 자세(관절값)로 움직였다 → ⑧ 은 손끝(TCP) 위치로 움직인다", bold=True, fs=12)
+    note(ax, 0.3, 4.1, "⑦ 은 이름 자세(관절값)로 움직였다 → ⑧ 은 end effector(TCP) 위치로 움직인다", bold=True, fs=12)
     tiles(ax, [("관절 공간 (⑦)", ["관절 7 개의 각도를 직접 정한다", "SRDF 이름 자세 · arm 명령", "손이 어디로 갈지는 결과를 봐야 안다"], C["blue"]),
-               ("작업 공간 (⑧)", ["손끝 위치 (x, y, z) 를 정한다", "IK 가 관절 7 개로 바꿔 준다", "상자 · 음료대 좌표와 바로 맞물린다"], C["green"]),
-               ("그리퍼", ["손가락 간격 하나 (0 ~ 44 mm)", "GripperCommand 액션", "닫힘 · 막힘(stalled) 판정"], C["purple"])],
+               ("작업 공간 (⑧)", ["end effector 위치 (x, y, z) 를 정한다", "IK 가 관절 7 개로 바꿔 준다", "상자 · 음료대 좌표와 바로 맞물린다"], C["green"]),
+               ("그리퍼", ["손가락 간격 하나 (0 ~ 44 mm)", "GripperCommand 액션", "닫힘 · stalled 판정"], C["purple"])],
           cols=3, y_top=3.6, gap=0.3, h=2.1, tfs=11, fs=8.8)
     note(ax, 0.3, 0.9, "예제: lessons/05_moveit/ee_control.py  —  where · ik · pose · cartesian · gripper · demo", fs=9.8)
     save(fig, "lesson09_why.png")
@@ -171,7 +171,7 @@ def grasp():
 
 def ik_concept():
     fig, ax = fig_ax(14, 4.2)
-    note(ax, 0.3, 3.9, "IK (/compute_ik): 손끝 자세 → 관절 7 개.  solve_ik() 는 여러 번 풀어 가장 가까운 해를 고른다", bold=True, fs=12)
+    note(ax, 0.3, 3.9, "IK (/compute_ik): end effector 자세 → 관절 7 개.  solve_ik() 는 여러 번 풀어 가장 가까운 해를 고른다", bold=True, fs=12)
     chain(ax, [("목표 자세", ["TCP (x, y, z)", "+ GRASP_FORWARD"]), ("seed", ["현재 관절값에서 시작"]), ("KDL 수치 풀이", ["0.2 s 제한", "충돌하는 해는 버림"]),
                ("12 번 반복", ["ik_attempts: 12", "성공한 해 모으기"]), ("가장 가까운 해", ["|해 - 현재| 최소", "→ 팔이 덜 휘두른다"])],
           y=1.2, h=1.8, gap=0.25, colors=[C["purple"], C["grey"], C["yellow"], C["orange"], C["green"]], tfs=10.4, fs=8.4)
@@ -217,8 +217,8 @@ def reach():
 def pose_vs_cart():
     fig, ax = fig_ax(14, 4.4)
     note(ax, 0.3, 4.1, "손을 옮기는 두 가지 방법", bold=True, fs=12)
-    tiles(ax, [("pose goal = IK + 관절 공간 계획", ["move_pose(): solve_ik → move_joints", "OMPL 이 관절 공간에서 길을 찾는다", "손끝 경로는 곡선 (멀리 돌 수 있음)", "먼 이동 · 장애물 피하기에 알맞다"], C["blue"]),
-               ("Cartesian path = 손끝 직선", ["move_cartesian(): /compute_cartesian_path", "1 cm (cartesian_step) 마다 IK 를 이어 붙인다", "손끝이 직선을 따른다", "fraction < 90 % 면 실행하지 않는다"], C["green"])],
+    tiles(ax, [("pose goal = IK + 관절 공간 계획", ["move_pose(): solve_ik → move_joints", "OMPL 이 관절 공간에서 길을 찾는다", "end effector 경로는 곡선 (멀리 돌 수 있음)", "먼 이동 · 장애물 피하기에 알맞다"], C["blue"]),
+               ("Cartesian path = end effector 직선", ["move_cartesian(): /compute_cartesian_path", "1 cm (cartesian_step) 마다 IK 를 이어 붙인다", "end effector 가 직선을 따른다", "fraction < 90 % 면 실행하지 않는다"], C["green"])],
           cols=2, y_top=3.6, gap=0.4, h=2.6, tfs=11.5, fs=9.2)
     note(ax, 0.3, 0.55, "pick & place: 음료대 앞까지는 pose goal, 상자에 내려가고 올라오는 마지막 몇 cm 는 Cartesian.", fs=9.8)
     save(fig, "lesson09_pose_vs_cart.png")
@@ -231,7 +231,7 @@ def tcp_path():
     segs = [("named ready", 65.5, 69.5, GREY), ("pose (관절 공간 계획)", 69.5, 74.96, BLUE),
             ("cartesian 0 0 -0.05", 74.96, 76.05, GREEN), ("cartesian 0 0 +0.05", 76.18, 77.35, ORANGE)]
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.4), dpi=150)
-    for ax, (i, j, xl, yl, title) in zip(axes, [(1, 2, "y [m] (왼쪽)", "z [m]", "앞에서 본 손끝 경로 (y-z)"), (0, 1, "x [m] (앞)", "y [m]", "위에서 본 손끝 경로 (x-y)")]):
+    for ax, (i, j, xl, yl, title) in zip(axes, [(1, 2, "y [m] (왼쪽)", "z [m]", "앞에서 본 end effector 경로 (y-z)"), (0, 1, "x [m] (앞)", "y [m]", "위에서 본 end effector 경로 (x-y)")]):
         for name, a, b, col in segs:
             m = (t >= a) & (t <= b)
             ax.plot(p[m, i], p[m, j], "-", color=col, lw=2.6, label=name)

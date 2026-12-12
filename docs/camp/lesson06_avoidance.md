@@ -160,14 +160,14 @@ local_costmap:
         scan:
           topic: /scan
           data_type: LaserScan
-          clearing: true              # 레이가 지나간 칸을 비운다
-          marking: true               # 레이가 멈춘 칸을 막힘으로
+          clearing: true              # ray 가 지나간 칸을 free 로
+          marking: true               # ray 가 멈춘 칸을 occupied 로
           raytrace_max_range: 20.0
           obstacle_max_range: 19.5
 ```
 
-- `marking`: 광선이 멈춘 칸을 막힘으로 · `clearing`: 광선이 지나간 칸을 비움
-- clearing 이 있어야 사람이 지나간 자리가 다시 빈 칸이 됨
+- `marking`: ray 가 멈춘 칸을 occupied 로 · `clearing`: ray 가 지나간 칸을 free 로
+- clearing 이 있어야 사람이 지나간 자리가 다시 free 칸이 됨
 
 ### 장애물 부풀리기와 footprint - nav2.yaml local_costmap 발췌
 
@@ -180,8 +180,8 @@ local_costmap:
       footprint: '[[0.38,0.32],[0.38,-0.32],[-0.38,-0.32],[-0.38,0.32]]'
 ```
 
-- 막힌 칸 둘레 55 cm 까지 비용 · 멀어질수록 낮아짐 (`cost_scaling_factor` 가 클수록 빨리)
-- controller 는 `footprint` 사각형이 막힌 칸에 닿는 궤적을 버림
+- occupied 칸 둘레 55 cm 까지 비용 · 멀어질수록 낮아짐 (`cost_scaling_factor` 가 클수록 빨리)
+- controller 는 `footprint` 사각형이 occupied 칸에 닿는 궤적을 버림
 
 ### 길이 막힐 때만 다시 계획 - navigation.launch.py 발췌
 

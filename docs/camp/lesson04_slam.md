@@ -8,9 +8,9 @@
 
 ![SLAM 의 순환 구조](lesson04_slam_loop.png){width=1000}
 
-### 점유 격자 지도 (Occupancy Grid)
+### Occupancy Grid
 
-![점유 격자 지도](lesson04_occupancy.png){width=1000}
+![Occupancy Grid](lesson04_occupancy.png){width=1000}
 
 ### TF: map → odom → base_footprint
 

@@ -24,7 +24,7 @@ LECTURE_HANDLERS="$H.aruco:ArucoDetector,$H.yolo_detector:YoloDetector3D" \
 ## 화면에서 볼 것
 
 - 단계마다 시작 시각, map 위치(TF map → base_footprint), 그 단계에서 달린 거리. 끝에 단계별 시간 표.
-- 검증 2026-10-10 (이 PC, 벽시계): 빨강 256 s · 14.7 m · 슬롯 오차 1.1 cm (오른팔), 파랑 298 s · 4.6 cm (왼팔), 노랑 258 s · 1.8 cm (왼팔, 축에서 10 cm 옆으로 도킹).
+- 검증 2026-10-10 (이 PC, wall clock): 빨강 256 s · 14.7 m · 슬롯 오차 1.1 cm (오른팔), 파랑 298 s · 4.6 cm (왼팔), 노랑 258 s · 1.8 cm (왼팔, 축에서 10 cm 옆으로 도킹).
 - Nav2 는 사전 도킹 지점(`locations.yaml` base_goal)까지만 간다. 도착 오차(AMCL 기준 8 cm 허용, 실제 7 ~ 13 cm)는 마커 도킹이 지운다.
 
 ## 핵심 코드

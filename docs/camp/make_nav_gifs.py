@@ -94,7 +94,7 @@ def map_growth():
         ax.add_patch(Circle((x, y), 0.2, fc=RED, ec="white", lw=1.2, zorder=5))
         ax.plot([x, x + 0.4 * np.cos(yaw)], [y, y + 0.4 * np.sin(yaw)], color="white", lw=2.0, zorder=6)
         known = int((s["data"] >= 0).sum()) * 0.0025
-        ax.set_title(f"시뮬레이션 {float(s['stamp']) - t0:3.0f} s  ·  아는 칸 {known:3.0f} m²   (회색 = 모름 · 흰색 = 비어 있음 · 검정 = 막힘)", fontsize=11)
+        ax.set_title(f"시뮬레이션 {float(s['stamp']) - t0:3.0f} s  ·  아는 칸 {known:3.0f} m²   (회색 = unknown · 흰색 = free · 검정 = occupied)", fontsize=11)
         fig.tight_layout()
         frames.append(grab(fig)); plt.close(fig)
         caps.append("출발: 제자리에서 라이다 한 바퀴로 보이는 만큼만" if i == 0 else f"웨이포인트 {i}/{len(shots) - 1}: 지나간 곳 주변이 채워진다")

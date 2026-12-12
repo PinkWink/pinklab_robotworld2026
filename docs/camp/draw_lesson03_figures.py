@@ -66,13 +66,13 @@ def sensors_overview():
     note(ax, 0.3, 6.1, "브리지가 재는 것과 내는 것", bold=True, fs=12)
     ax.add_patch(Rectangle((0.3, 0.5), 4.2, 5.3, fc="#F3FAF3", ec="#7CB07C", lw=1.2, zorder=1))
     note(ax, 0.5, 5.55, "MuJoCo 안에서 재는 것", bold=True, fs=10.5, color="#2e7d32")
-    tiles_at(ax, [("라이다", ["site lidar 에서 360줄 레이캐스트"], C["green"]), ("바퀴 엔코더", ["바퀴 관절 qpos 의 변화량"], C["green"]),
+    tiles_at(ax, [("라이다", ["site lidar 에서 360줄 raycast"], C["green"]), ("바퀴 엔코더", ["바퀴 관절 qpos 의 변화량"], C["green"]),
                   ("관절 각도", ["팔 · 그리퍼 qpos · qvel"], C["green"]), ("카메라 4대", ["Renderer 로 픽셀 렌더"], C["green"]), ("시뮬레이션 시각", ["data.time"], C["green"])],
              cols=1, x0=0.5, x1=4.3, y_top=5.3, gap=0.1, h=0.86, tfs=9.6, fs=7.8)
     ax.add_patch(Rectangle((9.5, 0.5), 4.2, 5.3, fc="#F4F8FF", ec="#8FA9D6", lw=1.2, zorder=1))
     note(ax, 9.7, 5.55, "ROS 2 로 내는 것", bold=True, fs=10.5, color="#1f4e79")
     tiles_at(ax, [("/scan  LaserScan", ["frame laser_link · 10 Hz"], C["blue"]), ("/odom + TF odom→base_footprint", ["50 Hz"], C["blue"]),
-                  ("/joint_states", ["50 Hz → RSP 가 /tf"], C["blue"]), ("/vision/*  (영상 토픽 없음)", ["같은 프로세스의 핸들러가 검출"], C["blue"]), ("/clock", ["매 틱 100 Hz"], C["blue"])],
+                  ("/joint_states", ["50 Hz → RSP 가 /tf"], C["blue"]), ("/vision/*  (영상 토픽 없음)", ["같은 프로세스의 핸들러가 검출"], C["blue"]), ("/clock", ["매 tick 100 Hz"], C["blue"])],
              cols=1, x0=9.7, x1=13.5, y_top=5.3, gap=0.1, h=0.86, tfs=9.6, fs=7.8)
     rbox(ax, 5.2, 0.6, 3.6, 4.7, "브리지 루프 100 Hz", ["mj_step × 5 (10 ms)", "→ 오도메트리 적분", "→ 주기마다 발행", "← /cmd_vel 수신"], fc=C["purple"], tfs=10.5, fs=8.6)
     for k in range(5):
@@ -154,7 +154,7 @@ def cameras():
 def clock_tf():
     fig, ax = fig_ax(14, 4.6)
     note(ax, 0.3, 4.3, "/clock 과 TF: 시간과 프레임의 출처", bold=True, fs=12)
-    rbox(ax, 0.3, 2.4, 4.0, 1.5, "/clock (브리지, 매 틱)", ["data.time → rosgraph_msgs/Clock", "use_sim_time 노드가 이 시각을 쓴다"], fc=C["green"], tfs=10.5, fs=8.4)
+    rbox(ax, 0.3, 2.4, 4.0, 1.5, "/clock (브리지, 매 tick)", ["data.time → rosgraph_msgs/Clock", "use_sim_time 노드가 이 시각을 쓴다"], fc=C["green"], tfs=10.5, fs=8.4)
     rbox(ax, 0.3, 0.5, 4.0, 1.5, "모든 메시지의 stamp", ["/scan · /odom · /joint_states · TF", "전부 같은 시뮬레이션 시각"], fc=C["grey"], tfs=10.5, fs=8.4)
     rbox(ax, 5.0, 2.4, 4.0, 1.5, "브리지가 내는 TF", ["odom → base_footprint", "(바퀴 오도메트리, 50 Hz)"], fc=C["teal"], tfs=10.5, fs=8.4)
     rbox(ax, 5.0, 0.5, 4.0, 1.5, "robot_state_publisher 가 내는 TF", ["base_footprint 아래 링크 46개", "/tf (관절) · /tf_static (고정)"], fc=C["blue"], tfs=10.5, fs=8.4)
@@ -170,7 +170,7 @@ def rates():
     tiles(ax, [("/clock", ["설정 100 Hz (bridge_hz)", "실측 75.8 Hz"], C["grey"]), ("/odom · TF", ["설정 50 Hz (state_hz)", "실측 37.8 Hz"], C["teal"]),
                ("/joint_states", ["설정 50 Hz (state_hz)", "실측 39.2 Hz"], C["blue"]), ("/scan", ["설정 10 Hz (scan_hz)", "실측 7.6 Hz"], C["yellow"])],
           cols=4, y_top=3.5, gap=0.25, h=1.7, tfs=10.5, fs=8.6)
-    note(ax, 0.3, 1.1, "실측이 설정보다 낮은 이유: hz 는 벽시계 기준이고, 뷰어 · RViz2 · 카메라 2대를 켠 이 PC 에서 시뮬레이션이 실시간의 약 0.76배로 돌기 때문이다.", fs=9.2)
+    note(ax, 0.3, 1.1, "실측이 설정보다 낮은 이유: hz 는 wall clock 기준이고, 뷰어 · RViz2 · 카메라 2대를 켠 이 PC 에서 시뮬레이션이 실시간의 약 0.76배로 돌기 때문이다.", fs=9.2)
     note(ax, 0.3, 0.65, "시뮬레이션 시각 기준(ros2 topic hz --use-sim-time)으로는 설정값 그대로다: /odom 50.0 · /joint_states 50.0 · /scan 10.0 Hz.", fs=9.2)
     save(fig, "lesson03_rates.png")
 
@@ -235,7 +235,7 @@ def odom_msg():
 # ================================================================ 4. frames and experiment
 def frames():
     fig, ax = fig_ax(14, 6.2)
-    note(ax, 0.3, 5.9, "프레임 셋: world(정답) · odom(적분) · base_footprint(로봇)", bold=True, fs=12)
+    note(ax, 0.3, 5.9, "프레임 셋: world(ground truth) · odom(적분) · base_footprint(로봇)", bold=True, fs=12)
     ax.set_aspect("equal")
     ox, oy = 1.2, 1.0
     for (x, y, name, col) in ((ox, oy, "world = odom 원점 (시작 자세)", "#555555"),):

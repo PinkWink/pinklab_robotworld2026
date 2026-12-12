@@ -55,9 +55,9 @@ ros2 topic list
 
 ### MuJoCo에서 라이다값 읽기
 
-![라이다 레이캐스트](lesson03_lidar_ray.png){width=1000}
+![라이다 raycast](lesson03_lidar_ray.png){width=1000}
 
-### 라이다 광선 준비 - __init__ 발췌
+### 라이다 ray 준비 - __init__ 발췌
 
 ```py
 # src/mobile_openarm_mujoco/mobile_openarm_mujoco/model.py  (Physics)
@@ -68,7 +68,7 @@ def __init__(self, model_path, config_file=None):   # 발췌
     self.lidar_id = self.model.site("lidar").id
 ```
 
-- 광선 360 개의 방향을 시작할 때 한 번만 만들어 둠 (개수는 `mujoco.yaml` 의 `lidar.samples`)
+- ray 360 개의 방향을 시작할 때 한 번만 만들어 둠 (개수는 `mujoco.yaml` 의 `lidar.samples`)
 - `ray_group`: geom group 0 만 맞춤 → 로봇 자신의 geom (group 1 · 2) 은 통과
 - `site("lidar")` = 앞 글에서 `laser_link` 에 붙인 site
 
@@ -87,8 +87,8 @@ def scan(self):
     return distances
 ```
 
-- 광선 방향을 site 의 자세(`site_xmat`)만큼 돌림 → 로봇이 돌면 광선도 함께 돎
-- `mj_multiRay`: 광선 360 개를 한 번에 쏘고 맞은 곳까지의 거리를 배열로 받음
+- ray 방향을 site 의 자세(`site_xmat`)만큼 돌림 → 로봇이 돌면 ray 도 함께 돎
+- `mj_multiRay`: ray 360 개를 한 번에 쏘고 맞은 곳까지의 거리를 배열로 받음
 - 측정 범위 밖은 `inf` → LaserScan 에서 "맞은 것이 없음"
 
 ### LaserScan 메시지
@@ -123,7 +123,7 @@ def advance(self):   # 발췌: 100 Hz 루프 한 바퀴
 ```
 
 - 브리지 루프는 100 Hz · 10 바퀴에 한 번만 스캔 → 10 Hz
-- `stamp` = 시뮬레이션 시각 · `frame_id` = 광선이 출발한 프레임 `laser_link`
+- `stamp` = 시뮬레이션 시각 · `frame_id` = ray 가 출발한 프레임 `laser_link`
 
 ### /scan 각도 · 거리 범위 · ranges 채워 발행 - advance 함수 발췌
 
@@ -141,7 +141,7 @@ def advance(self):   # 발췌: 100 Hz 루프 한 바퀴
         self.scan_pub.publish(scan)
 ```
 
-- i 번째 광선의 각도 = `angle_min` + i × `angle_increment`
+- i 번째 ray 의 각도 = `angle_min` + i × `angle_increment`
 - `ranges[i]` = 그 방향으로 맞은 곳까지의 거리 [m]
 - 받는 쪽(SLAM · costmap)은 `range_min` ~ `range_max` 밖의 값을 버림
 
@@ -226,7 +226,7 @@ def step(self, linear=0.0, angular=0.0, steps=None):
     self.data.ctrl[self.wheel_ctrl] = np.clip(wheel, -max_speed, max_speed)
 ```
 
-- 한 틱에 바꿀 수 있는 속도를 제한 (`clip`) → `/cmd_vel` 이 갑자기 바뀌어도 부드럽게 가감속
+- 한 tick 에 바꿀 수 있는 속도를 제한 (`clip`) → `/cmd_vel` 이 갑자기 바뀌어도 부드럽게 가감속
 - (v, w) → 좌 · 우 바퀴 각속도 = (v ∓ w × 바퀴 간격 / 2) / 바퀴 반지름
 - `data.ctrl` = 앞 글에서 만든 바퀴 속도 액추에이터의 목표
 
@@ -253,7 +253,7 @@ def step(self, linear=0.0, angular=0.0, steps=None):
 
 - 스텝 전후의 바퀴 각 차이 × 반지름 = 그동안 바퀴가 굴러간 거리
 - 두 바퀴의 평균 = 전진량 `ds` · 차이 / 바퀴 간격 = 회전량 `da`
-- 방향은 회전의 중간 값(`theta + da / 2`)으로 → 한 틱 동안의 호를 직선으로 근사
+- 방향은 회전의 중간 값(`theta + da / 2`)으로 → 한 tick 동안의 호를 직선으로 근사
 
 ### /odom 메시지와 TF
 
@@ -413,7 +413,7 @@ ros2 topic echo --once /odom
 
 ### 원인 2: 제자리 회전에서 바퀴와 캐스터가 끌린다
 
-![제자리 회전의 끌림](lesson03_drift_turn.png){width=1000}
+![제자리 회전의 slip](lesson03_drift_turn.png){width=1000}
 
 ### 원인 3: 접촉은 스프링이다
 
@@ -425,11 +425,11 @@ ros2 topic echo --once /odom
 
 ### 비교할 때 주의: 같은 시각의 값끼리
 
-![한 틱 어긋난 비교의 가짜 오차](lesson03_drift_timing.png){width=1000}
+![한 tick 어긋난 비교의 가짜 오차](lesson03_drift_timing.png){width=1000}
 
-### 실측 다시 보기: 같은 틱끼리 비교
+### 실측 다시 보기: 같은 tick 끼리 비교
 
-![같은 틱끼리 비교한 1바퀴 오차](lesson03_drift_measured.png){width=1000}
+![같은 tick 끼리 비교한 1바퀴 오차](lesson03_drift_measured.png){width=1000}
 
 ## 5. Odom 의 의미와 단점
 

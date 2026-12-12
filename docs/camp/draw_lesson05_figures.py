@@ -89,7 +89,7 @@ def costmap_layers():
         col = "#1a1a1a" if abs(k - 8) <= 1 else plt.cm.RdPu(0.2 + 0.7 * v) if v > 0 else "#f4f4f4"
         ax.add_patch(Rectangle((x0 + k * s * 2.2, y0 + 0.2), s * 2.2, 0.8, fc=col, ec="white", lw=0.5))
     label(ax, x0 + 8.5 * s * 2.2, 1.3, "장애물 (lethal)", fs=8.6)
-    label(ax, x0 + 1.0 * s * 2.2, 1.3, "빈칸 (0)", fs=8.6)
+    label(ax, x0 + 1.0 * s * 2.2, 1.3, "free (0)", fs=8.6)
     label(ax, x0 + 4.5 * s * 2.2, 0.28, "← 0.55 m 안에서 가까울수록 비싸다", fs=8.4)
     tiles_at(ax, [("footprint", ["0.76 m × 0.64 m 사각형 + 0.03 m", "로봇 모양으로 충돌 검사"], C["blue"]),
                   ("global vs local", ["global: map 기준 부스 전체 → Planner", "local: odom 기준 5 m 창 → Controller"], C["grey"])],
@@ -113,7 +113,7 @@ def planner():
     ax.plot(xy[:, 0], xy[:, 1], color=GREEN, lw=2.4)
     ax.add_patch(Circle(xy[0], 0.1, fc=RED, zorder=5)); ax.add_patch(Circle(xy[-1], 0.1, fc=BLUE, zorder=5))
     tiles_at(ax, [("입력", ["global costmap · 로봇 위치 (map) · 목표"], C["grey"]), ("탐색", ["칸마다 비용 = 거리 + costmap 값", "use_astar: true · allow_unknown: true"], C["orange"]),
-                  ("출력", ["/plan (nav_msgs/Path) · 약 1 초마다 다시 계산", "tolerance 0.15 m: 목표 칸이 막혀 있으면 근처로"], C["green"])],
+                  ("출력", ["/plan (nav_msgs/Path) · 약 1 초마다 다시 계산", "tolerance 0.15 m: 목표 칸이 occupied 이면 근처로"], C["green"])],
              cols=1, x0=5.2, x1=13.7, y_top=4.2, gap=0.15, h=1.25, tfs=10.2, fs=8.6)
     save(fig, "lesson05_planner.png")
 
