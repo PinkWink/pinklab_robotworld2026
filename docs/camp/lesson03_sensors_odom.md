@@ -347,12 +347,36 @@ ros2 topic echo --once /ground_truth
 - 스크립트: `docs/camp/odom_experiment.py`
 - 1바퀴 · 3바퀴 각각 실행
 
+### 터미널 1: 출발 위치를 바꿔 다시 실행
+
+```bash
+cd ~/pinklab_robotworld2026
+./scripts/robotworld drive spawn:=5.0,-3.7,0          # 출발 위치 (5.0, -3.7)
+```
+
+- 앞에서 띄운 터미널 1 을 먼저 종료 (MuJoCo 창의 X) 한 뒤 실행
+- 기본 출발 위치 (5.3, −3.2) 에서는 사각형 경로가 관람객 모형에 걸려 실험이 끝나지 않음
+- 실험이 끝나지 않으면 터미널 2 에서 Ctrl+C · 터미널 1 의 출발 위치 확인
+
 ### 터미널 2: 실험 실행
 
 ```bash
+# 터미널 2: 1바퀴
+cd ~/pinklab_robotworld2026
 python docs/camp/odom_experiment.py --side 1.0 --laps 1 --out artifacts/dev/odom_square1
+```
+
+```bash
+# 터미널 1 을 닫고 다시 실행 (odom 을 0 으로 되돌림)
+./scripts/robotworld drive spawn:=5.0,-3.7,0
+
+# 터미널 2: 3바퀴
 python docs/camp/odom_experiment.py --side 1.0 --laps 3 --out artifacts/dev/odom_square3
 ```
+
+- 3바퀴 전에 simulator 를 다시 띄움
+- 이유: 스크립트는 /ground_truth 만 이번 실행의 출발 자세 기준으로 바꾸고 /odom 은 그대로 씀
+- 다시 띄우지 않으면 앞 실행에서 쌓인 odom (약 −9°) 이 오차에 더해짐 (예: 0.8 cm 대신 10.9 cm · yaw −8.8°)
 
 ![실험 실행 결과 요약](lesson03_cli_experiment.png){width=1000}
 
@@ -385,8 +409,15 @@ python docs/camp/odom_experiment.py --side 1.0 --laps 3 --out artifacts/dev/odom
 ### spawn 을 바꿔도 odom 은 0 에서 시작한다
 
 ```bash
-./scripts/robotworld drive viewer:=false rviz:=false spawn:=drinks     # 터미널 1
-ros2 topic echo --once /ground_truth                                            # 터미널 2
+# 터미널 1: 앞의 simulator 를 종료한 뒤 실행
+cd ~/pinklab_robotworld2026
+./scripts/robotworld drive viewer:=false rviz:=false spawn:=drinks
+```
+
+```bash
+# 터미널 2
+cd ~/pinklab_robotworld2026
+ros2 topic echo --once /ground_truth
 ros2 topic echo --once /odom
 ```
 

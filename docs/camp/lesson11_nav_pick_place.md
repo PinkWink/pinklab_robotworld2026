@@ -87,6 +87,11 @@ time ./scripts/robotworld exec python lessons/07_nav_pick_place/transport.py blu
 time ./scripts/robotworld exec python lessons/07_nav_pick_place/transport.py yellow --to consult_1
 ```
 
+- 노랑이 `no free slot on consult_1 reachable by the right arm` 또는 `No IK solution for right arm` 으로 실패할 수 있음
+- 원인: 가운데 컵 (파랑) 을 어느 팔로 집는지는 docking 이 어긋난 방향에 따라 갈림 → 오른팔로 집으면 consult_1 의 오른팔 자리를 파랑이 차지 → 노랑 (오른팔) 이 놓을 자리가 없음
+- 이때는 노랑을 2번 테이블로: `transport.py yellow --to consult_2` (오른팔 자리가 비어 있음)
+- 아래 캡처는 파랑을 왼팔로 집은 경우
+
 ### 실행 결과: 노랑
 
 ![transport.py yellow](lesson11_cli_yellow.png){width=1000}

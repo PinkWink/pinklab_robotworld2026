@@ -361,4 +361,5 @@ usage_log: logs/openai_usage.jsonl
 
 - `parser.py` SYSTEM 에 "'주행 자세' 는 transport" 를 넣고 03 을 다시 돌려 arm_pose 정확도 비교
 - `03_accuracy.py --model gpt-4.1` 로 정확도 · 지연 비교 (llm.yaml 에 단가가 있는 모델만 비용이 찍힌다)
+- gpt-6-luna 처럼 새 세대 model 은 `--model` 로 바로 못 씀: `max_tokens` 를 받지 않아 400 오류 (`client.py` 의 `max_tokens` 를 `max_completion_tokens` 로 바꿔야 함)
 - 테스트셋에 내 문장 5 개를 더해 `--test my_tests.yaml` 로 어디서 틀리는지 보기

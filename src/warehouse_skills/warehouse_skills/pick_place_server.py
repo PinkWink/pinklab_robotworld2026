@@ -260,9 +260,20 @@ class PickPlaceServer(Node):
         z = top_z + float(p["drop_z"]) + size[2] / 2 + float(g["z_offset"])
         feedback("place", 0.1, f"slot at dx={slot_dx:.3f} dy={slot_dy:+.3f}; planning to pre-place")
         back = make_pose([max(slot_dx + float(g["retreat_x"]), float(self.cfg["carry_tcp"][0]) + 0.03), slot_dy, z + float(g["lift_z"])])
-        self.moveit.move_pose_then_cartesian(arm, make_pose([slot_dx + float(p["pre_offset_x"]), slot_dy, z + float(g["lift_z"])]),
-                                             [make_pose([slot_dx, slot_dy, z + float(g["lift_z"])]), make_pose([slot_dx, slot_dy, z])],
-                                             seeds=self.arm_seeds(arm), at_pose=lambda: feedback("place", 0.5, "lowering"), then=[back])
+        # Pre-place: start as far back as the arm can reach; shrink the offset if it fails (as grasp does). Close to the
+        # base centre line (a dock residual towards the centre, or the centre slot) the full offset has no IK solution.
+        last_error = None
+        for pre in (float(p["pre_offset_x"]), float(p["pre_offset_x"]) * 0.6, float(p["pre_offset_x"]) * 0.3):
+            try:
+                self.moveit.move_pose_then_cartesian(arm, make_pose([slot_dx + pre, slot_dy, z + float(g["lift_z"])]),
+                                                     [make_pose([slot_dx, slot_dy, z + float(g["lift_z"])]), make_pose([slot_dx, slot_dy, z])],
+                                                     seeds=self.arm_seeds(arm), at_pose=lambda: feedback("place", 0.5, "lowering"), then=[back])
+                break
+            except SkillError as error:
+                last_error = error
+                feedback("place", 0.2, f"pre-place {pre:+.2f} m behind the slot failed ({error}); trying closer")
+        else:
+            raise SkillError(f"pre-place unreachable: {last_error}")
         self.moveit.gripper(arm, g["open"], g["effort"])
         self.moveit.detach(arm, name)
         self.attached = None

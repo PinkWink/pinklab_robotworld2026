@@ -114,12 +114,20 @@ SYSTEM = f"""...
 ### 외부 agent 로 해 보기 - 04_tool_server.py
 
 ```bash
-./scripts/robotworld exec python lessons/11_rua/04_tool_server.py drive     # 또는 arm (계속 실행)
-./scripts/robotworld exec python lessons/11_rua/04_tool_server.py call rotate angle_deg=60
-./scripts/robotworld exec python lessons/11_rua/04_tool_server.py call point_at u=85 v=300
+# 터미널 2: tool server (끝나지 않는 명령 · "ready (arm); tools: ..." 가 나오면 준비 끝)
+./scripts/robotworld exec python lessons/11_rua/04_tool_server.py arm
+```
+
+```bash
+# 터미널 3: call 한 번 = tool 한 번
+./scripts/robotworld exec python lessons/11_rua/04_tool_server.py call locate u=320 v=300
 ./scripts/robotworld exec python lessons/11_rua/04_tool_server.py call done
 ```
 
+- server 는 계속 실행되는 명령 → call 은 다른 터미널에서 실행
+- server 가 ready 를 출력하기 전이나 server 없이 call 하면 응답 없이 대기 (Ctrl+C 로 종료)
+- 쓸 수 있는 tool 이름은 server 가 시작할 때 출력 · 없는 tool 을 부르면 refused: unknown tool
+- 주행 tool (`rotate` · `point_at` 등) 은 server 를 `drive` 로 실행: `call rotate angle_deg=60`
 - 매 call 뒤 model 이 볼 image: `/dev/shm/robotworld_rua/agent_view.jpg` (tool 이 준 그림은 `tool_view.jpg`)
 - `done` 을 부르면 ground truth 채점 결과를 출력
 - 다른 model · coding agent 를 같은 tool 에 붙여 비교할 때 사용

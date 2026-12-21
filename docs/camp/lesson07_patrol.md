@@ -100,6 +100,7 @@ ros2 topic echo --once /patrol/status         # 순찰 중에 실행
 
 ![터미널 1: 인포 → 입구 구간의 로그](lesson07_t1_stuck.png){width=1000}
 
+- 아래는 처음 순서에서 겪은 일 · 이 글의 명령 (기본 경로) 으로는 재현되지 않음
 - 처음 정한 순서(인포 → 입구 → 교실1 → 약국 → home)에서는 둘째 구간에서 순찰 실패
 - controller 가 "Failed to make progress" 를 되풀이하고, 제자리 회전 · 대기(복구 동작) 뒤에도 같은 자리
 

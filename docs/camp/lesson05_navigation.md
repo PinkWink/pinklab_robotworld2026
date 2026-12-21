@@ -136,6 +136,17 @@ time ./scripts/robotworld goal 7.43 -3.77 -1.15        # 인포 데스크 앞 (x
 
 ![AMCL 초기 위치](lesson05_initialpose_ways.png){width=1000}
 
+### 터미널 3: 먼저 home 으로 돌아가기
+
+```bash
+cd ~/pinklab_robotworld2026
+./scripts/robotworld goal 5.3 -3.2 0          # home (출발 위치)
+```
+
+- 아래 실험은 로봇이 home (5.3, −3.2) 에 있을 때를 기준으로 만든 것
+- 앞에서 RViz 로 home 에 돌아왔으면 이 명령은 건너뜀
+- 다른 곳 (예: 인포 데스크 앞) 에서 틀린 위치를 주면 차이가 너무 커서 goal 이 실패 (status=6)
+
 ### 터미널 2: 틀린 초기 위치 주기
 
 ```bash
