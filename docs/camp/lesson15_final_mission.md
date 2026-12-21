@@ -49,6 +49,10 @@
 ./scripts/robotworld exec python lessons/10_final_project/02_final_mission.py --keyboard    # 직접 입력
 ```
 
+- 가끔 이동 단계가 목표 0.1 ~ 0.4 m 앞에서 멈춰 `Nav2 시간 초과` 로 끝남 (2026-12-21 점검에서 약 8번에 1번)
+- 원인은 Nav2 controller 의 Failed to make progress (도착 직전 구간) · 지령이나 model 의 문제가 아님
+- 대처: 같은 명령을 다시 실행 · 컵을 든 채 끝났으면 터미널 1 을 `./scripts/robotworld stop` 후 다시 띄우고 처음부터
+
 ### 실행 결과: 시나리오 1
 
 ![분홍 컵: 확인 → 4 단계 → 표: 분홍 = 2번 상담 테이블 ('남은 거리' · PickPlace 세부 줄 생략)](lesson15_cli_s1.png){width=1000}

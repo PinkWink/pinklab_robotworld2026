@@ -69,6 +69,10 @@ source scripts/env.sh
   --lines "손님께 음료 가져다 드려" "2번 테이블" "응"
 ```
 
+- 가끔 이동 단계가 목표 0.1 ~ 0.4 m 앞에서 멈춰 `Nav2 시간 초과` 로 끝남 (2026-12-21 점검에서 약 8번에 1번)
+- 원인은 Nav2 controller 의 Failed to make progress (도착 직전 구간) · 지령이나 model 의 문제가 아님
+- 대처: 같은 명령을 다시 실행 · 컵을 든 채 끝났으면 터미널 1 을 `./scripts/robotworld stop` 후 다시 띄우고 처음부터
+
 ### 실행 결과: 대화
 
 ![되묻기 → 단계 목록 확인 → 응](lesson13_cli_dialog.png){width=1000}

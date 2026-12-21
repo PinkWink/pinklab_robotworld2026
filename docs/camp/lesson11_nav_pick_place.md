@@ -87,6 +87,10 @@ time ./scripts/robotworld exec python lessons/07_nav_pick_place/transport.py blu
 time ./scripts/robotworld exec python lessons/07_nav_pick_place/transport.py yellow --to consult_1
 ```
 
+- 가끔 이동 단계가 목표 0.1 ~ 0.4 m 앞에서 멈춰 `navigation timed out` 로 끝남 (2026-12-21 점검에서 약 8번에 1번)
+- 원인은 Nav2 controller 의 Failed to make progress (도착 직전 구간) · 지령이나 model 의 문제가 아님
+- 대처: 같은 명령을 다시 실행 · 컵을 든 채 끝났으면 터미널 1 을 `./scripts/robotworld stop` 후 다시 띄우고 처음부터
+
 - 노랑이 `no free slot on consult_1 reachable by the right arm` 또는 `No IK solution for right arm` 으로 실패할 수 있음
 - 원인: 가운데 컵 (파랑) 을 어느 팔로 집는지는 docking 이 어긋난 방향에 따라 갈림 → 오른팔로 집으면 consult_1 의 오른팔 자리를 파랑이 차지 → 노랑 (오른팔) 이 놓을 자리가 없음
 - 이때는 노랑을 2번 테이블로: `transport.py yellow --to consult_2` (오른팔 자리가 비어 있음)
